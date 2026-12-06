@@ -1,4 +1,5 @@
 {
+  "outputDirectory": "EarthMetrics_Complete_Project/EarthMetrics/web",
   "headers": [
     {
       "source": "/(.*)",
@@ -19,12 +20,11 @@
     }
   ],
   "rewrites": [
-    { "source": "*/planets", "destination": "/planets.html" },
-    { "source": "*/climate-data", "destination": "/climate-data.html" },
-    { "source": "*/methodology", "destination": "/methodology.html" }
+    { "source": "/planets", "destination": "/planets.html" },
+    { "source": "/climate-data", "destination": "/climate-data.html" },
+    { "source": "/methodology", "destination": "/methodology.html" }
   ],
   "redirects": [
-    { "source": "/earth", "destination": "/", "permanent": true },
-    { "source": "/*", "destination": "/index.html", "status": 200 }
+    { "source": "/earth", "destination": "/", "permanent": true }
   ]
 }

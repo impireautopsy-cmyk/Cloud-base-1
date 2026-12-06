@@ -72,18 +72,27 @@
       <div class="tool-panel active" id="panel-earth" role="tabpanel">
         <div class="tool-intro"><div><p class="eyebrow">01 / PLANET MODEL</p><h3>Calculate Earth's dimensions</h3><p>Change the radius to see how the ideal spherical model changes. The default is Earth's mean radius.</p></div><div class="mini-earth">🌍</div></div>
         <div class="form-grid">
-          <label>Radius <div class="input-unit"><input id="radiusInput" type="number" min="0.000001" step="any" value="6371.0088"><select id="radiusUnit">
-            <option value="km">km</option>
-            <option value="m">m</option>
-            <option value="mi">miles</option>
-          </select></div></label>
-          <label>Calculate <select id="dimensionChoice">
-            <option value="all">All dimensions</option>
-            <option value="diameter">Diameter</option>
-            <option value="circumference">Circumference</option>
-            <option value="area">Surface area</option>
-            <option value="volume">Volume</option>
-          </select></label>
+          <div class="input-group">
+            <label for="radiusInput">Radius</label>
+            <div class="input-unit">
+              <input id="radiusInput" type="number" min="0.000001" step="any" value="6371.0088">
+              <select id="radiusUnit">
+                <option value="km">km</option>
+                <option value="m">m</option>
+                <option value="mi">miles</option>
+              </select>
+            </div>
+          </div>
+          <div class="input-group">
+            <label for="dimensionChoice">Calculate</label>
+            <select id="dimensionChoice">
+              <option value="all">All dimensions</option>
+              <option value="diameter">Diameter</option>
+              <option value="circumference">Circumference</option>
+              <option value="area">Surface area</option>
+              <option value="volume">Volume</option>
+            </select>
+          </div>
         </div>
         <div class="result-grid" id="earthResults" aria-live="polite"></div>
         <p class="formula-note"><strong>Model:</strong> A sphere. Diameter = 2r; circumference = 2πr; surface area = 4πr²; volume = ⁴⁄₃πr³. Earth is an oblate spheroid, so these are mean-radius spherical estimates.</p>
