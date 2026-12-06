@@ -1,0 +1,144 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#071b32">
+  <meta name="description" content="EarthMetrics: formulas, WGS84 ellipsoid vs sphere math breakdown, and verified NASA/USGS/NOAA data citations">
+  <title>EarthMetrics | Methodology & Formulas</title>
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="icon" href="assets/earth.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <!-- Skip to content link -->
+  <a href="#main-content" class="skip-link">Skip to main content</a>
+
+  <header class="topbar" role="banner">
+    <a class="brand" href="../index.html" aria-label="EarthMetrics home">
+      <img src="assets/earth.svg" alt="" width="38" height="38">
+      <span>Earth<span class="accent">Metrics</span></span>
+    </a>
+
+    <button id="hamburgerMenu" class="icon-button" aria-label="Open navigation" aria-expanded="false" style="display: none;">
+      ☰
+    </button>
+
+    <nav aria-label="Main navigation" id="mainNav">
+      <a href="../index.html" class="nav-link">Overview</a><a href="planets.html" class="nav-link">Planets</a>
+      <a href="climate-data.html" class="nav-link">Climate</a><a href="methodology.html" class="nav-link active">Methodology</a>
+    </nav>
+
+    <button id="themeToggle" class="icon-button" aria-label="Switch colour theme" title="Switch theme">☾</button>
+  </header>
+
+  <main id="main-content">
+    <section class="hero" style="background:radial-gradient(ellipse at 70% 50%,rgba(33,123,166,.15),transparent 40%),linear-gradient(120deg,#071b32,#08253a);">
+      <div class="hero-copy">
+        <p class="eyebrow">FORMULAS • VERIFICATION • WGS84</p>
+        <h1>Our math, verified<br><span class="accent">transparent</span></h1>
+        <p class="hero-lede">Complete formula reference, WGS84 ellipsoid corrections, and data source citations for every value in EarthMetrics.</p>
+      </div>
+      <div class="planet-wrap" aria-label="Formula reference illustration">
+        <svg width="300" height="300" viewBox="0 0 300 300">
+          <circle cx="150" cy="150" r="140" fill="#39bde8" opacity=".08"/>
+          <g>
+            <circle cx="150" cy="150" r="110" fill="#a5f0ff" opacity=".2"/>
+            <path d="M80 100 Q 80 50 120 50 Q 160 50 160 100 Q 160 150 120 150 Q 80 150 80 100" fill="#b6efc1" opacity=".1"/>
+            <circle cx="150" cy="150" r="90" fill="none" stroke="#c7f5ff" stroke-width="1"/>
+          </g>
+        </svg>
+        <span class="planet-label" style="font-size:10px;letter-spacing:1px;color:#8cb2cc">MATH & GEODESY</span>
+      </div>
+    </section>
+
+    <section class="section" style="background:#091f38;">
+      <div class="section-heading"><div><p class="eyebrow">SPHERE FORMULAS</p><h2>Base spherical calculations</h2></div></div>
+      <p class="small-muted">All calculations treat Earth as a perfect sphere with mean radius r = 6,371.0088 km unless otherwise noted.</p>
+
+      <div class="metric-grid" style="grid-template-columns:repeat(2,1fr);gap:16px;margin-bottom:24px">
+        <div class="metric-card">
+          <p>Diameter</p>
+          <strong>d = 2r</strong>
+          <small>r = 6,371.0088 km → d = 12,742.0176 km</small>
+        </div>
+        <div class="metric-card">
+          <p>Circumference</p>
+          <strong>C = 2πr</strong>
+          <small>C = 40,075.017 km</small>
+        </div>
+        <div class="metric-card">
+          <p>Surface area</p>
+          <strong>A = 4πr²</strong>
+          <small>A = 510.1 million km²</small>
+        </div>
+        <div class="metric-card">
+          <p>Volume</p>
+          <strong>V = ⁴⁄₃πr³</strong>
+          <small>V = 1.08321 × 10¹² km³</small>
+        </div>
+      </div>
+
+      <div class="formula-note" style="margin:20px 0 0;font-size:12px;line-height:1.6;">
+        These are mean-radius spherical estimates. Earth is an oblate spheroid — equatorial radius ≈ 6,378.137 km, polar radius ≈ 6,356.752 km. The difference (~21 km) explains why the equatorial circumference (~40,075 km) is ~0.3% larger than the meridional circumference.
+      </div>
+    </section>
+
+    <section class="section" style="background:#071b32;">
+      <div class="section-heading"><div><p class="eyebrow">WGS84 ELLIPSOID</p><h2>Ellipsoid corrections</h2></div></div>
+      <p class="small-muted">The World Geodetic System 1984 (WGS84) provides a more accurate Earth model. Key parameters:</p>
+
+      <div class="tool-panel active" style="background:var(--surface);border-color:var(--line)">
+        <div class="tool-intro">
+          <div>
+            <p class="eyebrow">WGS84 PARAMETERS</p>
+            <h3>Semi-major axis (a)</h3><strong>6,378.1370 km</strong><br><small>Equatorial radius</small>
+            <p class="eyebrow">Semi-minor axis (b)</p><strong>6,356.7523 km</strong><br><small>Polar radius</small>
+            <p class="eyebrow">Flattening (f)</p><strong>1 / 298.257223563</strong><br><small>Earth's oblateness</small>
+          </div>
+        </div>
+      </div>
+
+      <p>WGS84 formulas:</p>
+      <ul style="color:var(--muted);font-size:13px;line-height:1.8;margin:0 0 0 20px">
+        <li>First eccentricity squared: <em>e² = 1 − (b/a)²</em> ≈ 0.00669438</li>
+        <li>Radius at geodetic latitude φ: <em>N = a / √(1 − e² sin²φ)</em> (prime vertical radius of curvature)</li>
+        <li>Distance from Earth's center: <em>r = √(N²(1 − e² sin²φ) + h²)</em> where h = height above ellipsoid</li>
+        <li>Surface gravity: <em>g = 9.780327 × (1 + 0.0053024 sin²φ − 0.0000058 sin²2φ)</em> (m/s²)</li>
+      </ul>
+
+      <div class="formula-note" style="margin:20px 0 0;font-size:12px;line-height:1.6;">
+        For most educational purposes, the spherical model with r = 6,371.0088 km is sufficient. WGS84 corrections are essential for GPS, satellite orbit calculation, and geodesy work — differences can reach ~20 km at the equator vs sphere.
+      </div>
+    </section>
+
+    <section class="section" style="background:#071b32;">
+      <div class="section-heading"><div><p class="eyebrow">DATA SOURCES</p><h2>Verified citations</h2></div></div>
+
+      <div class="source-section" style="padding:40px 30px;">
+        <p>Reference values and background facts are based on established geodetic and planetary-science sources. Open the sources for definitions, methods and updated datasets.</p>
+
+        <div class="source-links" style="justify-content:flex-start;flex-wrap:wrap;margin-top:20px;gap:12px;font-size:11px">
+          <a href="https://nssdc.gsfc.nasa.gov/planetary/factsheet/earthfact.html" target="_blank" rel="noopener">NASA — Earth Fact Sheet ↗</a>
+          <a href="https://www.ngdc.noaa.gov/geomag/WMM/2025/model.html" target="_blank" rel="noopener">NOAA — World Magnetic Model 2025 ↗</a>
+          <a href="https://earthref.org/iau/2015/" target="_blank" rel="noopener">IAU 2015 Resolution — nominal solar system values ↗</a>
+          <a href="https://en.wikipedia.org/wiki/World_Geodetic_System_1984" target="_blank" rel="noopener">Wikipedia — WGS84 ↗</a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer style="background:var(--bg);border-top:1px solid var(--line);padding:22px max(8vw,24px);display:flex;justify-content:space-between;gap:15px;color:var(--muted);font-size:10px">
+    <span>© <span id="year"></span> EarthMetrics</span><span>Educational tool • Values are approximate</span><a href="../index.html">Back to top ↑</a>
+  </footer>
+
+  <script src="app.js"></script>
+  <script>
+    // Initialize year
+    $( "year" ).textContent = new Date().getFullYear();
+
+    // WGS84 data already embedded in the HTML above
+    // No additional JS needed for this page
+  </script>
+</body>
+</html>

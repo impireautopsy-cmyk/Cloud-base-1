@@ -1,0 +1,17 @@
+{
+  "name": "EarthMetrics \u2014 Earth Measurement & Science",
+  "short_name": "EarthMetrics",
+  "description": "Earth measurements, scientific calculations and unit conversions.",
+  "start_url": "./index.html",
+  "display": "standalone",
+  "background_color": "#071b32",
+  "theme_color": "#071b32",
+  "icons": [
+    {
+      "src": "assets/earth.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}

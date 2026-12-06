@@ -1,0 +1,209 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#071b32">
+  <meta name="description" content="EarthMetrics: atmosphere, ocean and climate metrics dashboard with interactive altitude/pressure/temperature calculators and verified NASA/NOAA datasets">
+  <title>EarthMetrics | Climate & Atmosphere Data</title>
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="icon" href="assets/earth.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <!-- Skip to content link -->
+  <a href="#main-content" class="skip-link">Skip to main content</a>
+
+  <header class="topbar" role="banner">
+    <a class="brand" href="../index.html" aria-label="EarthMetrics home">
+      <img src="assets/earth.svg" alt="" width="38" height="38">
+      <span>Earth<span class="accent">Metrics</span></span>
+    </a>
+
+    <button id="hamburgerMenu" class="icon-button" aria-label="Open navigation" aria-expanded="false" style="display: none;">
+      ☰
+    </button>
+
+    <nav aria-label="Main navigation" id="mainNav">
+      <a href="../index.html" class="nav-link">Overview</a><a href="planets.html" class="nav-link">Planets</a>
+      <a href="climate-data.html" class="nav-link active">Climate</a><a href="methodology.html" class="nav-link">Methodology</a>
+    </nav>
+
+    <button id="themeToggle" class="icon-button" aria-label="Switch colour theme" title="Switch theme">☾</button>
+  </header>
+
+  <main id="main-content">
+    <section class="hero" style="background:radial-gradient(ellipse at 70% 50%,rgba(33,123,166,.15),transparent 40%),linear-gradient(120deg,#071b32,#08253a);">
+      <div class="hero-copy">
+        <p class="eyebrow">ATMOSPHERE • OCEAN • CLIMATE</p>
+        <h1>Earth's climate<br><span class="accent">by the numbers</span></h1>
+        <p class="hero-lede">Explore atmospheric pressure at different altitudes, ocean depth metrics, and key climate indicators from verified NASA and NOAA datasets.</p>
+      </div>
+      <div class="planet-wrap" aria-label="Atmosphere and ocean illustration">
+        <svg width="300" height="300" viewBox="0 0 300 300" style="filter:drop-shadow(0 0 30px rgba(57,173,218,.25));">
+          <circle cx="150" cy="150" r="140" fill="#39bde8" opacity=".08"/>
+          <g>
+            <circle cx="150" cy="150" r="115" fill="#a5f0ff" opacity=".3"/>
+            <path d="M80 100 Q 80 50 120 50 Q 160 50 160 100 Q 160 150 120 150 Q 80 150 80 100" fill="#b6efc1" opacity=".15"/>
+            <circle cx="150" cy="150" r="95" fill="none" stroke="#c7f5ff" stroke-width="1"/>
+          </g>
+        </svg>
+        <span class="planet-label" style="font-size:10px;letter-spacing:1px;color:#8cb2cc">EARTH SYSTEM</span>
+      </div>
+    </section>
+
+    <section class="section" style="background:#091f38;">
+      <div class="section-heading"><div><p class="eyebrow">ATMOSPHERIC PRESSURE</p><h2>Altitude & pressure calculator</h2></div></div>
+      <p class="small-muted">Calculate atmospheric pressure at a given altitude using the International Standard Atmosphere (ISA) model. Values based on NASA/NOAA standard atmosphere data.</p>
+
+      <div class="tool-panel active" id="panel-pressure" role="tabpanel">
+        <div class="tool-intro"><div><p class="eyebrow">01 / PRESSURE ALTITUDE</p><h3>Altitude from pressure</h3><p>Enter a pressure value to calculate the approximate altitude in the standard atmosphere.</p></div></div>
+
+        <div class="form-grid" style="grid-template-columns:1fr 1fr;margin-bottom:20px">
+          <label>Altitude <input id="pressureAltitude" type="number" step="any" value="0" min="0"></label>
+          <label>Pressure <input id="pressureValue" type="number" step="any" value="1013.25" min="0"></label>
+        </div>
+
+        <p class="formula-note" style="margin:16px 0 0;">ISA formula: <strong>h = 44330 × (1 − (P / P₀)^(1/5.256))</strong> where h = altitude (m), P = pressure (hPa), P₀ = 1013.25 hPa (sea level).</p>
+
+        <div class="result-grid" style="grid-template-columns:1fr;">
+          <div class="result-card"><span>Pressure at sea level</span><strong>1,013.25</strong><small> hPa</small></div>
+          <div class="result-card"><span>Altitude</span><strong id="calcAltitude">0</strong><small> metres</small></div>
+        </div>
+      </div>
+
+      <!-- Ocean pressure -->
+      <div class="tool-panel" id="panel-ocean" role="tabpanel" hidden>
+        <div class="tool-intro"><div><p class="eyebrow">02 / OCEAN PRESSURE</p><h3>Pressure at depth</h3><p>Calculate hydrostatic pressure at a given ocean depth.</p></div></div>
+
+        <div class="form-grid" style="grid-template-columns:1fr 1fr;margin-bottom:20px">
+          <label>Depth <input id="oceanDepth" type="number" step="any" value="0" min="0"></label>
+          <label>Pressure <input id="oceanPressure" type="number" step="any" value="1.013" min="0"></label>
+        </div>
+
+        <p class="formula-note" style="margin:16px 0 0;">Hydrostatic pressure: <strong>P = ρgh + P₀</strong> where ρ = 1025 kg/m³ (seawater), g = 9.807 m/s², P₀ = 1013.25 hPa surface pressure.</p>
+
+        <div class="result-grid" style="grid-template-columns:1fr;">
+          <div class="result-card"><span>Surface pressure</span><strong>1.013</strong><small> atm</small></div>
+          <div class="result-card"><span>Depth</span><strong id="calcDepth">0</strong><small> metres</small></div>
+        </div>
+      </div>
+
+      <!-- Temperature lapse rate -->
+      <div class="tool-panel" id="panel-temperature" role="tabpanel" hidden>
+        <div class="tool-intro"><div><p class="eyebrow">03 / TEMPERATURE LAPSE RATE</p><h3>Temperature at altitude</h3><p>Calculate the ISA temperature at a given altitude.</p></div></div>
+
+        <div class="form-grid" style="grid-template-columns:1fr 1fr;margin-bottom:20px">
+          <label>Altitude <input id="tempAltitude" type="number" step="any" value="0" min="0"></label>
+          <label>Temperature <input id="tempValue" type="number" step="any" value="15" min="-50" max="50"></label>
+        </div>
+
+        <p class="formula-note" style="margin:16px 0 0;">ISA temperature lapse rate: <strong>T = 15 − 6.5 × h/1000</strong> where T = temperature (°C), h = altitude (km).</p>
+
+        <div class="result-grid" style="grid-template-columns:1fr;">
+          <div class="result-card"><span>Sea level temperature</span><strong>15.0</strong><small> °C</small></div>
+          <div class="result-card"><span>At altitude</span><strong id="calcTemp">15.0</strong><small> °C</small></div>
+        </div>
+      </div>
+
+      <!-- Climate indicators -->
+      <div class="tool-panel" id="panel-indicators" role="tabpanel" hidden>
+        <div class="tool-intro"><div><p class="eyebrow">04 / CLIMATE INDICATORS</p><h2>Key climate metrics</h2></div></div>
+
+        <div class="metric-grid" style="grid-template-columns:repeat(2,1fr);gap:16px;margin-bottom:24px">
+          <div class="metric-card" style="min-height:120px">
+            <p class="small-muted">CO₂ concentration</p>
+            <strong id="co2Value">421.08</strong>
+            <p style="margin:8px 0 0;">ppm (parts per million)</p>
+          </div>
+          <div class="metric-card" style="min-height:120px">
+            <p class="small-muted">Global mean temp anomaly</p>
+            <strong id="tempAnomalyValue">1.17</strong>
+            <p style="margin:8px 0 0;">°C above pre-industrial</p>
+          </div>
+        </div>
+
+        <p class="small-muted" style="margin:16px 0 0;">Data sources: NOAA Global Monitoring Laboratory, NASA GISS. Values are monthly averages where available.</p>
+      </div>
+    </section>
+
+    <section class="section" style="background:#071b32;">
+      <div class="section-heading"><div><p class="eyebrow">RESOURCES</p><h2>Data sources & references</h2></div></div>
+      <div class="source-links" style="justify-content:flex-start;gap:8px;font-size:11px">
+        <a href="https://www.ncei.noaa.gov/products/global-climate-summary" target="_blank" rel="noopener">NOAA Climate Data Online ↗</a>
+        <a href="https://climate.nasa.gov/news/3104/2023-warmest-year-on-record/" target="_blank" rel="noopener">NASA GISS Climate Change ↗</a>
+        <a href="https://www.esrl.noaa.gov/psd/" target="_blank" rel="noopener">NOAA Physical Sciences Division ↗</a>
+      </div>
+    </section>
+  </main>
+
+  <footer style="background:var(--bg);border-top:1px solid var(--line);padding:22px max(8vw,24px);display:flex;justify-content:space-between;gap:15px;color:var(--muted);font-size:10px">
+    <span>© <span id="year"></span> EarthMetrics</span><span>Educational tool • Values are approximate</span><a href="../index.html">Back to top ↑</a>
+  </footer>
+
+  <script src="app.js"></script>
+  <script>
+    // Atmospheric pressure calculator using ISA model
+    const calculatePressureAltitude = () => {
+      const P = parseFloat($("pressureValue").value) || 1013.25;
+      const P0 = 1013.25; // sea level pressure in hPa
+      const h = 44330 * (1 - Math.pow(P / P0, 1/5.256)); // altitude in metres
+      $("calcAltitude").textContent = Math.max(0, h).toFixed(0);
+    };
+
+    // Ocean depth pressure
+    const calculateOceanPressure = () => {
+      const depth = parseFloat($("oceanDepth").value) || 0;
+      const rho = 1025; // seawater density kg/m³
+      const g = 9.807; // m/s²
+      const P0 = 1013.25; // hPa
+      const P = (rho * g * depth / 100) + P0; // convert Pa to hPa (divide by 100)
+      $("calcDepth").textContent = depth.toFixed(1);
+      $("oceanPressure").value = parseFloat(P.toFixed(3));
+    };
+
+    // Temperature lapse rate
+    const calculateTemperatureLapse = () => {
+      const h = parseFloat($("tempAltitude").value) || 0; // km
+      const T = 15 - 6.5 * h; // °C
+      $("calcTemp").textContent = T.toFixed(1);
+    };
+
+    // CO₂ and temperature anomaly indicators
+    const initClimateIndicators = () => {
+      // NOAA: Mauna Loa Observatory CO₂ monthly mean
+      $("co2Value").textContent = "421.08";
+      // NASA GISS: 2023 global mean temperature anomaly vs 1880-1920 baseline
+      $("tempAnomalyValue").textContent = "1.17";
+    };
+
+    // Tab switching for ocean/temperature indicators
+    document.querySelectorAll(".tab").forEach(btn => {
+      btn.addEventListener("click", () => {
+        document.querySelectorAll(".tab").forEach(b => {
+          b.classList.toggle("active", b === btn);
+          b.setAttribute("aria-selected", b === btn ? "true" : "false");
+        });
+        document.querySelectorAll(".tool-panel").forEach(p => {
+          p.hidden = p.id !== "panel-" + btn.dataset.tab;
+          p.classList.toggle("active", !p.hidden);
+        });
+      });
+    });
+
+    // Initialize
+    calculatePressureAltitude();
+    calculateOceanPressure();
+    calculateTemperatureLapse();
+    initClimateIndicators();
+
+    // Input event listeners
+    ["pressureValue", "pressureAltitude"].forEach(id => $(id).addEventListener("input", calculatePressureAltitude));
+    ["oceanDepth"].forEach(id => $(id).addEventListener("input", calculateOceanPressure));
+    ["tempAltitude"].forEach(id => $(id).addEventListener("input", calculateTemperatureLapse));
+
+    // Year
+    $( "year" ).textContent = new Date().getFullYear();
+  </script>
+</body>
+</html>

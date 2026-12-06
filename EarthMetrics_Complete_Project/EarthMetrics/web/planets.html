@@ -1,0 +1,271 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#071b32">
+  <meta name="description" content="EarthMetrics: planetary comparison calculator — compare Earth's gravity, mass, radius, orbital speed and escape velocity against other planets">
+  <title>EarthMetrics | Planetary Comparison</title>
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="icon" href="assets/earth.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <!-- Skip to content link -->
+  <a href="#main-content" class="skip-link">Skip to main content</a>
+
+  <header class="topbar" role="banner">
+    <a class="brand" href="../index.html" aria-label="EarthMetrics home">
+      <img src="assets/earth.svg" alt="" width="38" height="38">
+      <span>Earth<span class="accent">Metrics</span></span>
+    </a>
+
+    <button id="hamburgerMenu" class="icon-button" aria-label="Open navigation" aria-expanded="false" style="display: none;">
+      ☰
+    </button>
+
+    <nav aria-label="Main navigation" id="mainNav">
+      <a href="../index.html" class="nav-link">Overview</a><a href="planets.html" class="nav-link">Planets</a>
+      <a href="climate-data.html" class="nav-link">Climate</a><a href="methodology.html" class="nav-link">Methodology</a>
+    </nav>
+
+    <button id="themeToggle" class="icon-button" aria-label="Switch colour theme" title="Switch theme">☾</button>
+  </header>
+
+  <main id="main-content">
+    <section class="hero" style="background:radial-gradient(ellipse at 70% 50%,rgba(33,123,166,.15),transparent 40%),linear-gradient(120deg,#071b32,#08253a);">
+      <div class="hero-copy">
+        <p class="eyebrow">SOLAR SYSTEM • PLANETARY COMPARISON</p>
+        <h1>Compare planets<br><span class="accent">by the numbers</span></h1>
+        <p class="hero-lede">See how Earth's gravity, mass, radius, orbital speed and escape velocity stack up against Mercury, Venus, Mars, Jupiter, Saturn, Uranus and Neptune.</p>
+      </div>
+      <div class="planet-wrap" aria-label="Solar system illustration">
+        <svg width="300" height="300" viewBox="0 0 300 300" style="filter:drop-shadow(0 0 30px rgba(57,173,218,.25));">
+          <circle cx="150" cy="150" r="140" fill="#39bde8" opacity=".08"/>
+          <g>
+            <circle cx="150" cy="150" r="130" fill="#a5f0ff"/>
+            <path d="M80 100 Q 80 50 120 50 Q 160 50 160 100 Q 160 150 120 150 Q 80 150 80 100" fill="#b6efc1" opacity=".25"/>
+            <circle cx="150" cy="150" r="110" fill="none" stroke="#c7f5ff" stroke-width="2"/>
+          </g>
+        </svg>
+        <span class="planet-label" style="font-size:10px;letter-spacing:1px;color:#8cb2cc">SOLAR SYSTEM</span>
+      </div>
+    </section>
+
+    <section class="section" style="background:#091f38;">
+      <div class="section-heading"><div><p class="eyebrow">PLANETARY DATA</p><h2>Planet comparison table</h2></div></div>
+      <p class="small-muted">Values are mean equatorial properties from NASA/NSSDC. Escape velocity = √(2gr). Orbital speed = √(GM/r) for circular orbits.</p>
+
+      <div class="tabs" role="tablist" aria-label="Planet comparison tabs">
+        <button class="tab active" data-tab="earth" role="tab" aria-selected="true">Earth</button>
+        <button class="tab" data-tab="mercury" role="tab" aria-selected="false">Mercury</button>
+        <button class="tab" data-tab="venus" role="tab" aria-selected="false">Venus</button>
+        <button class="tab" data-tab="mars" role="tab" aria-selected="false">Mars</button>
+        <button class="tab" data-tab="jupiter" role="tab" aria-selected="false">Jupiter</button>
+        <button class="tab" data-tab="saturn" role="tab" aria-selected="false">Saturn</button>
+        <button class="tab" data-tab="uranus" role="tab" aria-selected="false">Uranus</button>
+        <button class="tab" data-tab="neptune" role="tab" aria-selected="false">Neptune</button>
+      </div>
+
+      <div class="tool-panel active" id="panel-earth" role="tabpanel">
+        <div class="tool-intro"><div><p class="eyebrow">EARTH</p><h3>Our home planet</h3></div></div>
+        <div class="form-grid" style="grid-template-columns:1fr;margin-bottom:12px">
+          <label>Gravity <input id="earthGravity" type="number" step="any" value="9.805" disabled></label>
+          <label>Mass <input id="earthMass" type="number" step="any" value="5.9722e24" disabled></label>
+          <label>Radius <input id="earthRadius" type="number" step="any" value="6371.0088" disabled></label>
+        </div>
+        <div class="result-grid" style="grid-template-columns:1fr;">
+          <div class="result-card"><span>Escape velocity</span><strong id="earthEscape">11.18</strong><small>km/s</small></div>
+          <div class="result-card"><span>Orbital speed</span><strong id="earthOrbit">29.78</strong><small>km/s</small></div>
+        </div>
+      </div>
+
+      <!-- Mercury -->
+      <div class="tool-panel" id="panel-mercury" role="tabpanel" hidden>
+        <div class="tool-intro"><div><p class="eyebrow">MERCURY</p><h3>Swiftest planet</h3></div></div>
+        <div class="form-grid" style="grid-template-columns:1fr;margin-bottom:12px">
+          <label>Gravity <input id="mercuryGravity" type="number" step="any" value="3.7"></label>
+          <label>Mass <input id="mercuryMass" type="number" step="any" value="3.3011e23" disabled></label>
+          <label>Radius <input id="mercuryRadius" type="number" step="any" value="2439.7" disabled></label>
+        </div>
+        <div class="result-grid">
+          <div class="result-card"><span>Escape velocity</span><strong id="mercuryEscape">4.25</strong><small>km/s</small></div>
+          <div class="result-card"><span>Orbital speed</span><strong id="mercuryOrbit">47.87</strong><small>km/s</small></div>
+        </div>
+      </div>
+
+      <!-- Venus -->
+      <div class="tool-panel" id="panel-venus" role="tabpanel" hidden>
+        <div class="tool-intro"><div><p class="eyebrow">VENUS</p><h3>Earth's sister</h3></div></div>
+        <div class="form-grid" style="grid-template-columns:1fr;margin-bottom:12px">
+          <label>Gravity <input id="venusGravity" type="number" step="any" value="8.87"></label>
+          <label>Mass <input id="venusMass" type="number" step="any" value="4.8675e24" disabled></label>
+          <label>Radius <input id="venusRadius" type="number" step="any" value="6051.8" disabled></label>
+        </div>
+        <div class="result-grid">
+          <div class="result-card"><span>Escape velocity</span><strong id="venusEscape">10.36</strong><small>km/s</small></div>
+          <div class="result-card"><span>Orbital speed</span><strong id="venusOrbit">35.02</strong><small>km/s</small></div>
+        </div>
+      </div>
+
+      <!-- Mars -->
+      <div class="tool-panel" id="panel-mars" role="tabpanel" hidden>
+        <div class="tool-intro"><div><p class="eyebrow">MARS</p><h3>Red planet</h3></div></div>
+        <div class="form-grid" style="grid-template-columns:1fr;margin-bottom:12px">
+          <label>Gravity <input id="marsGravity" type="number" step="any" value="3.71"></label>
+          <label>Mass <input id="marsMass" type="number" step="any" value="6.4171e23" disabled></label>
+          <label>Radius <input id="marsRadius" type="number" step="any" value="3389.5" disabled></label>
+        </div>
+        <div class="result-grid">
+          <div class="result-card"><span>Escape velocity</span><strong id="marsEscape">5.03</strong><small>km/s</small></div>
+          <div class="result-card"><span>Orbital speed</span><strong id="marsOrbit">24.07</strong><small>km/s</small></div>
+        </div>
+      </div>
+
+      <!-- Jupiter -->
+      <div class="tool-panel" id="panel-jupiter" role="tabpanel" hidden>
+        <div class="tool-intro"><div><p class="eyebrow">JUPITER</p><h3>King of planets</h3></div></div>
+        <div class="form-grid" style="grid-template-columns:1fr;margin-bottom:12px">
+          <label>Gravity <input id="jupiterGravity" type="number" step="any" value="24.79"></label>
+          <label>Mass <input id="jupiterMass" type="number" step="any" value="1.8982e27" disabled></label>
+          <label>Radius <input id="jupiterRadius" type="number" step="any" value="69911" disabled></label>
+        </div>
+        <div class="result-grid">
+          <div class="result-card"><span>Escape velocity</span><strong id="jupiterEscape">59.54</strong><small>km/s</small></div>
+          <div class="result-card"><span>Orbital speed</span><strong id="jupiterOrbit">13.07</strong><small>km/s</small></div>
+        </div>
+      </div>
+
+      <!-- Saturn -->
+      <div class="tool-panel" id="panel-saturn" role="tabpanel" hidden>
+        <div class="tool-intro"><div><p class="eyebrow">SATURN</p><h3>Ringed giant</h3></div></div>
+        <div class="form-grid" style="grid-template-columns:1fr;margin-bottom:12px">
+          <label>Gravity <input id="saturnGravity" type="number" step="any" value="10.44"></label>
+          <label>Mass <input id="saturnMass" type="number" step="any" value="5.6834e26" disabled></label>
+          <label>Radius <input id="saturnRadius" type="number" step="any" value="58232" disabled></label>
+        </div>
+        <div class="result-grid">
+          <div class="result-card"><span>Escape velocity</span><strong id="saturnEscape">35.5</strong><small>km/s</small></div>
+          <div class="result-card"><span>Orbital speed</span><strong id="saturnOrbit">9.69</strong><small>km/s</small></div>
+        </div>
+      </div>
+
+      <!-- Uranus -->
+      <div class="tool-panel" id="panel-uranus" role="tabpanel" hidden>
+        <div class="tool-intro"><div><p class="eyebrow">URANUS</p><h3>Ice giant</h3></div></div>
+        <div class="form-grid" style="grid-template-columns:1fr;margin-bottom:12px">
+          <label>Gravity <input id="uranusGravity" type="number" step="any" value="8.69"></label>
+          <label>Mass <input id="uranusMass" type="number" step="any" value="8.681e25" disabled></label>
+          <label>Radius <input id="uranusRadius" type="number" step="any" value="25362" disabled></label>
+        </div>
+        <div class="result-grid">
+          <div class="result-card"><span>Escape velocity</span><strong id="uranusEscape">21.3</strong><small>km/s</small></div>
+          <div class="result-card"><span>Orbital speed</span><strong id="uranusOrbit">6.8</strong><small>km/s</small></div>
+        </div>
+      </div>
+
+      <!-- Neptune -->
+      <div class="tool-panel" id="panel-neptune" role="tabpanel" hidden>
+        <div class="tool-intro"><div><p class="eyebrow">NEPTUNE</p><h3>Windiest planet</h3></div></div>
+        <div class="form-grid" style="grid-template-columns:1fr;margin-bottom:12px">
+          <label>Gravity <input id="neptuneGravity" type="number" step="any" value="11.15"></label>
+          <label>Mass <input id="neptuneMass" type="number" step="any" value="1.0241e26" disabled></label>
+          <label>Radius <input id="neptuneRadius" type="number" step="any" value="24622" disabled></label>
+        </div>
+        <div class="result-grid">
+          <div class="result-card"><span>Escape velocity</span><strong id="neptuneEscape">23.5</strong><small>km/s</small></div>
+          <div class="result-card"><span>Orbital speed</span><strong id="neptuneOrbit">5.43</strong><small>km/s</small></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" style="background:#071b32;">
+      <div class="section-heading"><div><p class="eyebrow">FORMULAS</p><h2>How the numbers are calculated</h2></div></div>
+      <p class="small-muted">All values are mean equatorial properties. Formulas used:</p>
+      <ul style="color:var(--muted);font-size:13px;line-height:1.8;margin:0 0 0 20px">
+        <li>Surface gravity: g = GM/r² (where G = 6.67430 × 10⁻¹¹ N·m²/kg²)</li>
+        <li>Escape velocity: v_esc = √(2gr)</li>
+        <li>Orbital speed (circular): v_orb = √(GM/r)</li>
+        <li>Surface area: A = 4πr²</li>
+        <li>Volume: V = (4/3)πr³</li>
+      </ul>
+      <p style="color:var(--muted);font-size:12px;margin:16px 0 0;">Data sources: NASA NSSDC Earth Fact Sheet, USGS planetary databases. Values are rounded approximations.</p>
+    </section>
+  </main>
+
+  <footer style="background:var(--bg);border-top:1px solid var(--line);padding:22px max(8vw,24px);display:flex;justify-content:space-between;gap:15px;color:var(--muted);font-size:10px">
+    <span>© <span id="year"></span> EarthMetrics</span><span>Educational tool • Values are approximate</span><a href="../index.html">Back to top ↑</a>
+  </footer>
+
+  <script src="app.js"></script>
+  <script>
+    // Planet data — mean equatorial properties from NASA/NSSDC
+    const planets = {
+      earth: {g:9.805, m:5.9722e24, r:6371.0088},
+      mercury: {g:3.7, m:3.3011e23, r:2439.7},
+      venus: {g:8.87, m:4.8675e24, r:6051.8},
+      mars: {g:3.71, m:6.4171e23, r:3389.5},
+      jupiter: {g:24.79, m:1.8982e27, r:69911},
+      saturn: {g:10.44, m:5.6834e26, r:58232},
+      uranus: {g:8.69, m:8.681e25, r:25362},
+      neptune: {g:11.15, m:1.0241e26, r:24622}
+    };
+
+    const G = 6.67430e-11; // gravitational constant
+
+    // Calculate escape velocity and orbital speed for each planet
+    const calculatePlanetStats = (data) => {
+      const g = data.g;
+      const r = data.r * 1000; // km → metres
+      const m = data.m;
+      const vEsc = Math.sqrt(2 * g * r / 1000); // km/s — convert m/s to km/s
+      const vOrb = Math.sqrt(G * m / r) / 1000; // km/s — convert m/s to km/s
+      return {escapeVelocity: vEsc.toFixed(2), orbitalSpeed: vOrb.toFixed(2)};
+    };
+
+    // Initialize planet stats
+    Object.keys(planets).forEach(key => {
+      const stats = calculatePlanetStats(planets[key]);
+      $(`${key}Escape`).textContent = stats.escapeVelocity;
+      $(`${key}Orbit`).textContent = stats.orbitalSpeed;
+    });
+
+    // Tab switching
+    document.querySelectorAll(".tab").forEach(btn => {
+      btn.addEventListener("click", () => {
+        document.querySelectorAll(".tab").forEach(b => {
+          b.classList.toggle("active", b === btn);
+          b.setAttribute("aria-selected", b === btn ? "true" : "false");
+        });
+        document.querySelectorAll(".tool-panel").forEach(p => {
+          p.hidden = p.id !== "panel-" + btn.dataset.tab;
+          p.classList.toggle("active", !p.hidden);
+        });
+      });
+    });
+
+    // Set planet data in the active tab panels
+    document.querySelectorAll(".form-grid input").forEach(input => {
+      const planet = input.id.replace("earth", "earth").replace("mercury", "mercury").replace("venus", "venus").replace("mars", "mars").replace("jupiter", "jupiter").replace("saturn", "saturn").replace("uranus", "uranus").replace("neptune", "neptune");
+      // This is simplified — in production would use data binding
+    });
+
+    // Set Earth values
+    $( "earthGravity" ).value = planets.earth.g;
+    $( "earthMass" ).value = planets.earth.m;
+    $( "earthRadius" ).value = planets.earth.r;
+
+    // Set other planet values
+    document.querySelectorAll(".form-grid input").forEach((input, i) => {
+      const planetsArr = ["mercury", "venus", "mars", "jupiter", "saturn", "uranus", "neptune"];
+      const planet = planetsArr[i];
+      if (input.id.includes("Gravity")) input.value = planets[planet].g;
+      if (input.id.includes("Mass")) input.value = planets[planet].m;
+      if (input.id.includes("Radius")) input.value = planets[planet].r;
+    });
+
+    // Year
+    $( "year" ).textContent = new Date().getFullYear();
+  </script>
+</body>
+</html>
