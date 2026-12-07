@@ -2,37 +2,38 @@
 <html lang="en">
 <head>
   <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <meta name="theme-color" content="#071b32">
   <title>EarthMetrics | Contact</title>
   <link rel="manifest" href="manifest.webmanifest">
   <link rel="icon" href="assets/earth.svg" type="image/svg+xml">
   <link rel="stylesheet" href="styles.css">
 </head>
-<body>
-  <!-- Skip to content link -->
-  <a href="#main-content" class="skip-link">Skip to main content</a>
+<body style="margin:0;background:var(--bg);font-family:'DM Sans',Arial,sans-serif;-webkit-tap-highlight-color:transparent">
 
-  <header class="topbar" role="banner">
-    <a class="brand" href="../index.html" aria-label="EarthMetrics home">
-      <img src="assets/earth.svg" alt="" width="38" height="38">
+  <!-- Safe-area insets -->
+  <style>
+    :root {
+      --safe-area-top: env(safe-area-inset-top, 0px);
+      --safe-area-bottom: env(safe-area-inset-bottom, 0px);
+    }
+  </style>
+
+  <!-- App Shell: Fixed top header + fixed bottom nav -->
+  <div style="position:fixed;left:0;right:0;top:0;z-index:100;background:rgba(7,27,50,.94);padding:calc(var(--safe-area-top) + 8px) 0;height:64px;display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid var(--line)">
+    <div class="app-brand" style="display:flex;align-items:center;gap:8px;font:700 18px 'Space Grotesk',sans-serif;letter-spacing:-.4px;color:var(--text)">
+      <img src="assets/earth.svg" alt="" width="32" height="32">
       <span>Earth<span class="accent">Metrics</span></span>
-    </a>
+    </div>
+    <button id="themeToggle" class="icon-button" aria-label="Switch colour theme" style="width:40px;height:40px;flex-shrink:0;padding:0;display:grid;place-items:center;font-size:20px;background:var(--surface);border:1px solid var(--line);border-radius:50;color:var(--text)">☾</button>
+  </div>
 
-    <nav aria-label="Main navigation" id="mainNav">
-      <a href="../index.html" class="nav-link">Overview</a><a href="planets.html" class="nav-link">Planets</a>
-      <a href="climate-data.html" class="nav-link">Climate</a><a href="methodology.html" class="nav-link">Methodology</a>
-      <a href="contact.html" class="nav-link active">Contact</a>
-    </nav>
+  <main style="margin-top:64px;margin-bottom:calc(var(--safe-area-bottom) + 40px);padding:0 clamp(20px,5vw,48px);max-width:1180px;margin-left:auto;margin-right:auto">
 
-    <button id="themeToggle" class="icon-button" aria-label="Switch colour theme" title="Switch theme">☾</button>
-  </header>
-
-  <main id="main-content">
-    <section class="section" style="background:#091f38;">
+    <section class="section" style="background:#091f38;padding:76px clamp(20px,5vw,48px);max-width:1180px;margin:0 auto;padding-bottom:calc(var(--safe-area-bottom) + 20px)">
       <div class="section-heading"><div><p class="eyebrow">CONTACT</p><h2>Get in touch</h2></div></div>
 
-      <div class="tool-panel" style="max-width:600px;margin:0 auto;padding-top:32px">
+      <div class="tool-panel" style="max-width:600px;margin:0 auto">
         <div style="font-size:14px;line-height:1.8;color:var(--muted);margin:24px 0">
           <p>We'd love to hear from you! Whether you have feedback, questions, or just want to say hello, get in touch using the form below or our contact details.</p>
 
@@ -55,18 +56,68 @@
         </div>
       </div>
     </section>
+
   </main>
 
-  <footer style="background:var(--bg);border-top:1px solid var(--line);padding:22px max(8vw,24px);display:flex;justify-content:space-between;gap:15px;color:var(--muted);font-size:10px">
-    <span>© <span id="year"></span> EarthMetrics</span><span>Educational tool • Values are approximate</span>
-    <nav style="display:flex;gap:16px">
-      <a href="planets.html">Planets</a><a href="climate-data.html">Climate Data</a><a href="methodology.html">Methodology</a><a href="privacy.html">Privacy</a><a href="terms.html">Terms</a><a href="contact.html">Contact</a>
-    </nav><a href="#home">Back to top ↑</a>
-  </footer>
+  <!-- Fixed bottom tab bar -->
+  <div style="position:fixed;left:0;right:0;bottom:0;z-index:90;background:rgba(7,27,50,.94);border-top:1px solid var(--line);height:56px;display:flex;align-items:center;justify-content:space-around;padding:0 8px">
+    <button class="app-tab" data-view="home"><span style="font-size:24px">🏠</span><span>Home</span></button>
+    <button class="app-tab" data-view="calculator"><span style="font-size:24px">🧮</span><span>Calculator</span></button>
+    <button class="app-tab" data-view="physics"><span style="font-size:24px">⚛️</span><span>Physics</span></button>
+    <button class="app-tab" data-view="planets"><span style="font-size:24px">🪐</span><span>Planets</span></button>
+    <button class="app-tab" data-view="more"><span style="font-size:24px">⚙️</span><span>More</span></button>
+  </div>
 
-  <script src="app.js"></script>
   <script>
-    $( "year" ).textContent = new Date().getFullYear();
+    // View transition manager
+    const viewTransitions = () => {
+      const hash = window.location.hash || '#home';
+      const initialView = hash.replace('#', '');
+      showView(initialView);
+
+      document.querySelectorAll('.app-tab').forEach(tab => {
+        tab.addEventListener('click', () => {
+          const view = tab.dataset.view;
+          showView(view);
+          window.history.pushState({}, view, `#${view}`);
+        });
+      });
+
+      window.addEventListener('hashchange', (e) => {
+        const view = e.newURL.split('#')[1] || 'home';
+        showView(view);
+      });
+
+      function showView(viewName) {
+        document.querySelectorAll('[id^="view-"]').forEach(v => v.style.display = 'none');
+        document.querySelectorAll('.app-tab').forEach(t => t.classList.remove('active'));
+
+        const viewMap = {
+          'home': 'view-home',
+          'calculator': 'view-calculator',
+          'physics': 'view-physics',
+          'planets': 'view-planets',
+          'more': 'view-more'
+        };
+
+        const targetView = viewMap[viewName];
+        if (targetView) {
+          document.getElementById(targetView).style.display = 'block';
+          const tabs = document.querySelectorAll('.app-tab');
+          tabs.forEach(t => {
+            if (t.dataset.view === viewName) {
+              t.classList.add('active');
+            }
+          });
+        }
+      }
+    };
+
+    viewTransitions();
+
+    if ('serviceWorker' in navigator && location.protocol !== 'file:') {
+      window.addEventListener('load', () => navigator.serviceWorker.register('./sw.js').catch(() => {}));
+    }
   </script>
 </body>
 </html>
