@@ -1,0 +1,298 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#071b32">
+  <meta name="description" content="EarthMetrics: explore Earth's dimensions, scientific calculations and unit conversions.">
+  <title>EarthMetrics | Earth Measurement & Science</title>
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="icon" href="assets/icon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <!-- Skip to content link -->
+  <a href="#main-content" class="skip-link">Skip to main content</a>
+
+  <header class="topbar" role="banner">
+    <a class="brand" href="#home" aria-label="EarthMetrics home">
+      <img src="assets/earth.svg" alt="" width="38" height="38">
+      <span>Earth<span class="accent">Metrics</span></span>
+    </a>
+
+    <!-- Mobile hamburger button -->
+    <button id="hamburgerMenu" class="icon-button" aria-label="Open navigation" aria-expanded="false" style="display: none;">
+      ☰
+    </button>
+
+    <nav aria-label="Main navigation" id="mainNav">
+      <a href="planets.html" class="nav-link">Planets</a><a href="climate-data.html" class="nav-link">Climate</a><a href="methodology.html" class="nav-link">Methodology</a><a href="#dashboard" class="nav-link">Overview</a><a href="#calculators" class="nav-link">Calculators</a><a href="#facts" class="nav-link">Earth facts</a><a href="#about" class="nav-link">About</a>
+    </nav>
+
+    <button id="themeToggle" class="icon-button" aria-label="Switch colour theme" title="Switch theme">☾</button>
+  </header>
+
+  <main id="home">
+    <section class="hero">
+      <div class="hero-copy">
+        <p class="eyebrow">PLANETARY SCIENCE • MEASUREMENT • MATH</p>
+        <h1>Measure our<br><span class="accent">living planet.</span></h1>
+        <p class="hero-lede">Explore Earth's size, mass, surface area and volume. Convert units and run your own calculations using clear scientific formulas.</p>
+        <a class="primary-button" href="#calculators">Start calculating <span aria-hidden="true">→</span></a>
+        <div class="hero-note"><span class="live-dot"></span> Core tools work offline after the first visit</div>
+      </div>
+      <div class="planet-wrap" aria-label="Illustration of planet Earth">
+        <div class="orbit orbit-one"></div><div class="orbit orbit-two"></div>
+        <img class="hero-planet" src="assets/earth-hero.svg" alt="Illustration of Earth showing blue oceans and green continents">
+        <span class="planet-label label-top">EARTH / 01</span>
+        <span class="planet-label label-bottom">OUR HOME PLANET</span>
+      </div>
+    </section>
+
+    <section id="dashboard" class="section">
+      <div class="section-heading"><div><p class="eyebrow">AT A GLANCE</p><h2>Earth by the numbers</h2></div><span class="small-muted">Approximate reference values</span></div>
+      <div class="metric-grid">
+        <article class="metric-card"><span class="metric-icon">↔</span><p>Equatorial circumference</p><strong>40,075.017 <small>km</small></strong><span class="metric-foot">Distance around the equator</span></article>
+        <article class="metric-card"><span class="metric-icon">◉</span><p>Mean radius</p><strong>6,371.0088 <small>km</small></strong><span class="metric-foot">Average centre-to-surface distance</span></article>
+        <article class="metric-card"><span class="metric-icon">◌</span><p>Mass</p><strong>5.9722 × 10²⁴ <small>kg</small></strong><span class="metric-foot">Earth's mass, not everyday weight</span></article>
+        <article class="metric-card"><span class="metric-icon">▧</span><p>Surface area</p><strong>510.1 <small>million km²</small></strong><span class="metric-foot">Land and ocean surface combined</span></article>
+      </div>
+    </section>
+
+    <section id="calculators" class="section calculator-section">
+      <div class="section-heading"><div><p class="eyebrow">INTERACTIVE TOOLS</p><h2>Earth calculator lab</h2></div><span class="small-muted">Choose a tool and enter a value</span></div>
+      <div class="tabs" role="tablist" aria-label="Calculator types">
+        <button class="tab active" data-tab="earth" role="tab" aria-selected="true">Earth dimensions</button>
+        <button class="tab" data-tab="convert" role="tab" aria-selected="false">Unit converter</button>
+        <button class="tab" data-tab="percent" role="tab" aria-selected="false">Percentage</button>
+        <button class="tab" data-tab="math" role="tab" aria-selected="false">Math tools</button>
+        <button class="tab" data-tab="physics" role="tab" aria-selected="false">Physics lab</button>
+      </div>
+
+      <div class="tool-panel active" id="panel-earth" role="tabpanel">
+        <div class="tool-intro"><div><p class="eyebrow">01 / PLANET MODEL</p><h3>Calculate Earth's dimensions</h3><p>Change the radius to see how the ideal spherical model changes. The default is Earth's mean radius.</p></div><div class="mini-earth">🌍</div></div>
+        <div class="form-grid">
+          <div class="input-group">
+            <label for="radiusInput">Radius</label>
+            <div class="input-unit">
+              <input id="radiusInput" type="number" min="0.000001" step="any" value="6371.0088">
+              <select id="radiusUnit">
+                <option value="km">km</option>
+                <option value="m">m</option>
+                <option value="mi">miles</option>
+              </select>
+            </div>
+          </div>
+          <div class="input-group">
+            <label for="dimensionChoice">Calculate</label>
+            <select id="dimensionChoice">
+              <option value="all">All dimensions</option>
+              <option value="diameter">Diameter</option>
+              <option value="circumference">Circumference</option>
+              <option value="area">Surface area</option>
+              <option value="volume">Volume</option>
+            </select>
+          </div>
+        </div>
+        <div class="result-grid" id="earthResults" aria-live="polite"></div>
+        <p class="formula-note"><strong>Model:</strong> A sphere. Diameter = 2r; circumference = 2πr; surface area = 4πr²; volume = ⁴⁄₃πr³. Earth is an oblate spheroid, so these are mean-radius spherical estimates.</p>
+        <button class="secondary-button compact" style="margin-top:12px;background:var(--surface);border:1px solid var(--line);color:var(--text);border-radius:6px;font:600 12px 'DM Sans';padding:8px 14px;">Reset</button>
+      </div>
+
+      <div class="tool-panel" id="panel-convert" role="tabpanel" hidden>
+        <div class="tool-intro"><div><p class="eyebrow">02 / UNIT CONVERSION</p><h3>Convert length and mass</h3><p>Convert common measurement units without leaving the page.</p></div><div class="mini-earth">⇄</div></div>
+        <div class="form-grid">
+          <label>Measurement type<select id="conversionType">
+            <option value="length">Length</option>
+            <option value="mass">Mass</option>
+          </select></label>
+          <label>Value<input id="convertValue" type="number" step="any" value="1"></label>
+          <label>From<select id="fromUnit"></select></label>
+          <label>To<select id="toUnit"></select></label>
+        </div>
+        <div class="single-result" id="conversionResult" aria-live="polite">1 kilometre = 1,000 metres</div>
+        <button class="secondary-button compact" style="margin-top:12px;background:var(--surface);border:1px solid var(--line);color:var(--text);border-radius:6px;font:600 12px 'DM Sans';padding:8px 14px;">Reset</button>
+      </div>
+
+      <div class="tool-panel" id="panel-percent" role="tabpanel" hidden>
+        <div class="tool-intro"><div><p class="eyebrow">03 / PROPORTIONS</p><h3>Percentage calculator</h3><p>Find what percentage one value is of another, or calculate a percentage of a value.</p></div><div class="mini-earth">%</div></div>
+        <div class="form-grid">
+          <label>Calculation<select id="percentMode">
+            <option value="of">What is X% of a value?</option>
+            <option value="share">X is what percent of Y?</option>
+            <option value="change">Percentage change from old to new</option>
+          </select></label>
+          <label id="percentLabelA">Percentage (%)<input id="percentA" type="number" step="any" value="25"></label>
+          <label id="percentLabelB">Value<input id="percentB" type="number" step="any" value="100"></label>
+          <label id="percentLabelC" hidden>New value<input id="percentC" type="number" step="any" value="125"></label>
+        </div>
+        <div class="single-result" id="percentResult" aria-live="polite">25% of 100 = 25</div>
+        <button class="secondary-button compact" style="margin-top:12px;background:var(--surface);border:1px solid var(--line);color:var(--text);border-radius:6px;font:600 12px 'DM Sans';padding:8px 14px;">Reset</button>
+      </div>
+
+      <div class="tool-panel" id="panel-math" role="tabpanel" hidden>
+        <div class="tool-intro"><div><p class="eyebrow">04 / QUICK MATH</p><h3>Basic scientific maths</h3><p>Evaluate a basic expression with numbers and +, −, ×, ÷, parentheses and powers.</p></div><div class="mini-earth">∑</div></div>
+        <div class="calculator-keypad">
+          <div class="keypad-row">
+            <button class="keypad-btn" data-key="c">AC</button>
+            <button class="keypad-btn" data-key="←">←</button>
+            <button class="keypad-btn keypad-operator" data-key="÷">÷</button>
+            <button class="keypad-btn keypad-operator" data-key="×">×</button>
+            <button class="keypad-btn" data-key="π">π</button>
+          </div>
+          <div class="keypad-row">
+            <button class="keypad-btn" data-key="7">7</button>
+            <button class="keypad-btn" data-key="8">8</button>
+            <button class="keypad-btn" data-key="9">9</button>
+            <button class="keypad-btn keypad-operator" data-key="-">-</button>
+            <button class="keypad-btn keypad-operator" data-key="+">+</button>
+          </div>
+          <div class="keypad-row">
+            <button class="keypad-btn" data-key="4">4</button>
+            <button class="keypad-btn" data-key="5">5</button>
+            <button class="keypad-btn" data-key="6">6</button>
+            <button class="keypad-btn keypad-operator" data-key="^">^</button>
+            <button class="keypad-btn" data-key="√">√</button>
+          </div>
+          <div class="keypad-row">
+            <button class="keypad-btn" data-key="1">1</button>
+            <button class="keypad-btn" data-key="2">2</button>
+            <button class="keypad-btn" data-key="3">3</button>
+            <button class="keypad-btn keypad-operator" data-key="log">log</button>
+            <button class="keypad-btn" data-key="sin">sin</button>
+          </div>
+          <div class="keypad-row">
+            <button class="keypad-btn" data-key="0">0</button>
+            <button class="keypad-btn" data-key=".">.</button>
+            <button class="keypad-btn keypad-equals" data-key="=">=</button>
+            <button class="keypad-btn keypad-clear" data-key="clear">Clear</button>
+            <button class="keypad-btn keypad-equals" data-key="enter">=</button>
+          </div>
+        </div>
+        <label>Expression<input id="mathExpression" type="text" inputmode="decimal" value="(12 + 8) * 3" autocomplete="off"></label>
+        <button class="primary-button compact" id="calculateMath">Calculate</button>
+        <div class="single-result" id="mathResult" aria-live="polite">Result: 60</div>
+        <p class="formula-note">For safety, this calculator accepts only basic arithmetic characters. It does not run JavaScript code.</p>
+        <button class="secondary-button compact" style="margin-top:8px;background:var(--surface);border:1px solid var(--line);color:var(--text);border-radius:6px;font:600 12px 'DM Sans';padding:8px 14px;">Reset</button>
+      </div>
+
+      <div class="tool-panel" id="panel-physics" role="tabpanel" hidden>
+        <div class="tool-intro"><div><p class="eyebrow">05 / MASS & GRAVITY LAB</p><h3>Editable planetary model</h3><p>Edit mass and radius with unit selectors, or choose a preset planet.</p></div></div>
+        <div class="physics-lab">
+          <div class="form-grid">
+            <div class="input-group">
+              <label>Mass</label>
+              <div class="input-unit">
+                <input type="number" id="physicsMass" step="any" value="5.9722e24" inputmode="decimal">
+                <select id="physicsMassUnit">
+                  <option value="kg">kg</option>
+                  <option value="M⊕">M⊕ (Earth masses)</option>
+                  <option value="t">tonnes</option>
+                  <option value="Msun">M☉ (Solar masses)</option>
+                </select>
+              </div>
+            </div>
+            <div class="input-group">
+              <label>Radius</label>
+              <div class="input-unit">
+                <input type="number" id="physicsRadius" step="any" value="6371008.8" inputmode="decimal">
+                <select id="physicsRadiusUnit">
+                  <option value="m">m</option>
+                  <option value="km">km</option>
+                  <option value="R⊕">R⊕ (Earth radii)</option>
+                </select>
+              </div>
+            </div>
+          </div>
+          <div class="planet-presets" style="margin:20px 0;padding:16px;background:var(--surface);border-radius:8px">
+            <p class="small-muted">Preset planets:</p>
+            <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(120px,1fr));gap:8px;margin-top:8px">
+              <button class="preset-btn" data-planet="earth">Earth</button>
+              <button class="preset-btn" data-planet="moon">Moon</button>
+              <button class="preset-btn" data-planet="mars">Mars</button>
+              <button class="preset-btn" data-planet="jupiter">Jupiter</button>
+              <button class="preset-btn" data-planet="sun">Sun</button>
+            </div>
+          </div>
+
+          <div class="weight-jump-tool" style="margin:20px 0;padding:16px;background:var(--surface2);border-radius:8px;border:1px solid var(--line)">
+            <p class="small-muted">Weight & Jump on Other Worlds</p>
+            <div style="display:grid;grid-template-columns:1fr 1fr;margin:12px 0;">
+              <div>
+                <label>Your weight on Earth</label>
+                <input type="number" id="earthWeight" step="0.1" value="70" inputmode="decimal" style="width:100%;margin-top:8px;">
+                <select id="weightUnit">
+                  <option value="kg">kg</option>
+                  <option value="lb">lb</option>
+                </select>
+              </div>
+              <div>
+                <label>Jump height on Earth</label>
+                <input type="number" id="jumpHeight" step="0.1" value="50" inputmode="decimal" style="width:100%;margin-top:8px;">
+                <select id="jumpUnit">
+                  <option value="cm">cm</option>
+                  <option value="in">in</option>
+                </select>
+              </div>
+            </div>
+            <div style="display:grid;grid-template-columns:repeat(2,1fr);gap:12px;">
+              <div class="result-card"><span>Mercury</span><strong id="weightMercury">—</strong><small>kg & jump</small></div>
+              <div class="result-card"><span>Venus</span><strong id="weightVenus">—</strong><small>kg & jump</small></div>
+              <div class="result-card"><span>Mars</span><strong id="weightMars">—</strong><small>kg & jump</small></div>
+              <div class="result-card"><span>Jupiter</span><strong id="weightJupiter">—</strong><small>kg & jump</small></div>
+            </div>
+            <div style="display:grid;grid-template-columns:repeat(2,1fr);gap:12px;margin-top:12px">
+              <div class="result-card"><span>Moon</span><strong id="weightMoon">—</strong><small>kg & jump</small></div>
+              <div class="result-card"><span>Sun</span><strong id="weightSun">—</strong><small>kg & jump</small></div>
+            </div>
+          </div>
+          <div class="result-grid" style="grid-template-columns:repeat(2,1fr);gap:12px;margin-top:20px;">
+            <div class="result-card"><span>Surface Gravity</span><strong id="physicsGravity">9.805</strong><small>m/s² (Earth G's)</small></div>
+            <div class="result-card"><span>Escape Velocity</span><strong id="physicsEscape">11.18</strong><small>km/s</small></div>
+            <div class="result-card"><span>Orbital Velocity</span><strong id="physicsOrbit">7.91</strong><small>km/s</small></div>
+            <div class="result-card"><span>Mean Density</span><strong id="physicsDensity">5.51</strong><small>g/cm³</small></div>
+          </div>
+          <div class="result-grid" style="grid-template-columns:1fr;margin-top:20px;">
+            <div class="result-card"><span>Diameter</span><strong id="physicsDiameter">12742.018</strong><small>km</small></div>
+            <div class="result-card"><span>Circumference</span><strong id="physicsCircumference">40075.017</strong><small>km</small></div>
+            <div class="result-card"><span>Surface Area</span><strong id="physicsArea">510.1</strong><small>million km²</small></div>
+            <div class="result-card"><span>Volume</span><strong id="physicsVolume">1.08321e12</strong><small>km³</small></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="facts" class="section facts-section">
+      <div class="section-heading"><div><p class="eyebrow">SCIENCE NOTES</p><h2>Know your planet</h2></div></div>
+      <div class="facts-layout">
+        <div class="fact-visual"><img src="assets/earth.svg" alt="Earth globe illustration"><div><strong>4.54 billion years</strong><span>Approximate age of Earth</span></div></div>
+        <div class="fact-list">
+          <article><span>01</span><div><h3>Not a perfect sphere</h3><p>Earth bulges slightly around the equator and is flattened at the poles. This shape is called an oblate spheroid.</p></div></article>
+          <article><span>02</span><div><h3>Mass is not the same as weight</h3><p>Mass measures how much matter an object contains. Weight is the force of gravity acting on that mass.</p></div></article>
+          <article><span>03</span><div><h3>Most of the surface is water</h3><p>About 71% of Earth's surface is covered by water. The remaining area is mainly land.</p></div></article>
+          <article><span>04</span><div><h3>Measurements are estimates</h3><p>Earth's exact dimensions depend on the reference model and measurement method. This app labels rounded values as approximate.</p></div></article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section source-section">
+      <p class="eyebrow">REFERENCE DESK</p><h2>Scientific sources</h2>
+      <p>Reference values and background facts are based on established geodetic and planetary-science sources. Open the sources for definitions, methods and updated datasets.</p>
+      <div class="source-links">
+        <a href="https://nssdc.gsfc.nasa.gov/planetary/factsheet/earthfact.html" target="_blank" rel="noopener">NASA — Earth Fact Sheet ↗</a>
+        <a href="https://www.usgs.gov/faqs/what-earths-equatorial-circumference" target="_blank" rel="noopener">USGS — Earth's equatorial circumference ↗</a>
+        <a href="https://www.ngs.noaa.gov/PUBS_LIB/Geodesy4Layman/TR80003A.HTM" target="_blank" rel="noopener">NOAA — Geodesy for the Layman ↗</a>
+      </div>
+    </section>
+    <section id="about" class="about-strip"><div><p class="eyebrow">ABOUT EARTHMETRICS</p><h2>Understand the numbers.<br>Understand the planet.</h2></div><p>EarthMetrics is an educational calculator for exploring Earth's measurements and everyday mathematical relationships. It is designed to be clear, useful and available offline.</p></section>
+  </main>
+  <footer><span>© <span id="year"></span> EarthMetrics</span><span>Educational tool • Values are approximate</span><nav style="display:flex;gap:16px"><a href="planets.html">Planets</a><a href="climate-data.html">Climate Data</a><a href="methodology.html">Methodology</a></nav><a href="#home">Back to top ↑</a></footer>
+
+  <script src="app.js"></script>
+  <script>
+    if ('serviceWorker' in navigator && location.protocol !== 'file:') {
+      window.addEventListener('load', () => navigator.serviceWorker.register('./sw.js').catch(() => {}));
+    }
+  </script>
+</body>
+</html>

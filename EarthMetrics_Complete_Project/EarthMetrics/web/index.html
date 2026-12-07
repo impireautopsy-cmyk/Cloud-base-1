@@ -66,6 +66,7 @@
         <button class="tab" data-tab="convert" role="tab" aria-selected="false">Unit converter</button>
         <button class="tab" data-tab="percent" role="tab" aria-selected="false">Percentage</button>
         <button class="tab" data-tab="math" role="tab" aria-selected="false">Math tools</button>
+        <button class="tab" data-tab="physics" role="tab" aria-selected="false">Physics lab</button>
       </div>
 
       <div class="tool-panel active" id="panel-earth" role="tabpanel">
@@ -131,11 +132,133 @@
 
       <div class="tool-panel" id="panel-math" role="tabpanel" hidden>
         <div class="tool-intro"><div><p class="eyebrow">04 / QUICK MATH</p><h3>Basic scientific maths</h3><p>Evaluate a basic expression with numbers and +, −, ×, ÷, parentheses and powers.</p></div><div class="mini-earth">∑</div></div>
+        <div class="calculator-keypad">
+          <div class="keypad-row">
+            <button class="keypad-btn" data-key="c">AC</button>
+            <button class="keypad-btn" data-key="←">←</button>
+            <button class="keypad-btn keypad-operator" data-key="÷">÷</button>
+            <button class="keypad-btn keypad-operator" data-key="×">×</button>
+            <button class="keypad-btn" data-key="π">π</button>
+          </div>
+          <div class="keypad-row">
+            <button class="keypad-btn" data-key="7">7</button>
+            <button class="keypad-btn" data-key="8">8</button>
+            <button class="keypad-btn" data-key="9">9</button>
+            <button class="keypad-btn keypad-operator" data-key="-">-</button>
+            <button class="keypad-btn keypad-operator" data-key="+">+</button>
+          </div>
+          <div class="keypad-row">
+            <button class="keypad-btn" data-key="4">4</button>
+            <button class="keypad-btn" data-key="5">5</button>
+            <button class="keypad-btn" data-key="6">6</button>
+            <button class="keypad-btn keypad-operator" data-key="^">^</button>
+            <button class="keypad-btn" data-key="√">√</button>
+          </div>
+          <div class="keypad-row">
+            <button class="keypad-btn" data-key="1">1</button>
+            <button class="keypad-btn" data-key="2">2</button>
+            <button class="keypad-btn" data-key="3">3</button>
+            <button class="keypad-btn keypad-operator" data-key="log">log</button>
+            <button class="keypad-btn" data-key="sin">sin</button>
+          </div>
+          <div class="keypad-row">
+            <button class="keypad-btn" data-key="0">0</button>
+            <button class="keypad-btn" data-key=".">.</button>
+            <button class="keypad-btn keypad-equals" data-key="=">=</button>
+            <button class="keypad-btn keypad-clear" data-key="clear">Clear</button>
+            <button class="keypad-btn keypad-equals" data-key="enter">=</button>
+          </div>
+        </div>
         <label>Expression<input id="mathExpression" type="text" inputmode="decimal" value="(12 + 8) * 3" autocomplete="off"></label>
         <button class="primary-button compact" id="calculateMath">Calculate</button>
         <div class="single-result" id="mathResult" aria-live="polite">Result: 60</div>
         <p class="formula-note">For safety, this calculator accepts only basic arithmetic characters. It does not run JavaScript code.</p>
         <button class="secondary-button compact" style="margin-top:8px;background:var(--surface);border:1px solid var(--line);color:var(--text);border-radius:6px;font:600 12px 'DM Sans';padding:8px 14px;">Reset</button>
+      </div>
+
+      <div class="tool-panel" id="panel-physics" role="tabpanel" hidden>
+        <div class="tool-intro"><div><p class="eyebrow">05 / MASS & GRAVITY LAB</p><h3>Editable planetary model</h3><p>Edit mass and radius with unit selectors, or choose a preset planet.</p></div></div>
+        <div class="physics-lab">
+          <div class="form-grid">
+            <div class="input-group">
+              <label>Mass</label>
+              <div class="input-unit">
+                <input type="number" id="physicsMass" step="any" value="5.9722e24" inputmode="decimal">
+                <select id="physicsMassUnit">
+                  <option value="kg">kg</option>
+                  <option value="M⊕">M⊕ (Earth masses)</option>
+                  <option value="t">tonnes</option>
+                  <option value="Msun">M☉ (Solar masses)</option>
+                </select>
+              </div>
+            </div>
+            <div class="input-group">
+              <label>Radius</label>
+              <div class="input-unit">
+                <input type="number" id="physicsRadius" step="any" value="6371008.8" inputmode="decimal">
+                <select id="physicsRadiusUnit">
+                  <option value="m">m</option>
+                  <option value="km">km</option>
+                  <option value="R⊕">R⊕ (Earth radii)</option>
+                </select>
+              </div>
+            </div>
+          </div>
+          <div class="planet-presets" style="margin:20px 0;padding:16px;background:var(--surface);border-radius:8px">
+            <p class="small-muted">Preset planets:</p>
+            <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(120px,1fr));gap:8px;margin-top:8px">
+              <button class="preset-btn" data-planet="earth">Earth</button>
+              <button class="preset-btn" data-planet="moon">Moon</button>
+              <button class="preset-btn" data-planet="mars">Mars</button>
+              <button class="preset-btn" data-planet="jupiter">Jupiter</button>
+              <button class="preset-btn" data-planet="sun">Sun</button>
+            </div>
+          </div>
+
+          <div class="weight-jump-tool" style="margin:20px 0;padding:16px;background:var(--surface2);border-radius:8px;border:1px solid var(--line)">
+            <p class="small-muted">Weight & Jump on Other Worlds</p>
+            <div style="display:grid;grid-template-columns:1fr 1fr;margin:12px 0;">
+              <div>
+                <label>Your weight on Earth</label>
+                <input type="number" id="earthWeight" step="0.1" value="70" inputmode="decimal" style="width:100%;margin-top:8px;">
+                <select id="weightUnit">
+                  <option value="kg">kg</option>
+                  <option value="lb">lb</option>
+                </select>
+              </div>
+              <div>
+                <label>Jump height on Earth</label>
+                <input type="number" id="jumpHeight" step="0.1" value="50" inputmode="decimal" style="width:100%;margin-top:8px;">
+                <select id="jumpUnit">
+                  <option value="cm">cm</option>
+                  <option value="in">in</option>
+                </select>
+              </div>
+            </div>
+            <div style="display:grid;grid-template-columns:repeat(2,1fr);gap:12px;">
+              <div class="result-card"><span>Mercury</span><strong id="weightMercury">—</strong><small>kg & jump</small></div>
+              <div class="result-card"><span>Venus</span><strong id="weightVenus">—</strong><small>kg & jump</small></div>
+              <div class="result-card"><span>Mars</span><strong id="weightMars">—</strong><small>kg & jump</small></div>
+              <div class="result-card"><span>Jupiter</span><strong id="weightJupiter">—</strong><small>kg & jump</small></div>
+            </div>
+            <div style="display:grid;grid-template-columns:repeat(2,1fr);gap:12px;margin-top:12px">
+              <div class="result-card"><span>Moon</span><strong id="weightMoon">—</strong><small>kg & jump</small></div>
+              <div class="result-card"><span>Sun</span><strong id="weightSun">—</strong><small>kg & jump</small></div>
+            </div>
+          </div>
+          <div class="result-grid" style="grid-template-columns:repeat(2,1fr);gap:12px;margin-top:20px;">
+            <div class="result-card"><span>Surface Gravity</span><strong id="physicsGravity">9.805</strong><small>m/s² (Earth G's)</small></div>
+            <div class="result-card"><span>Escape Velocity</span><strong id="physicsEscape">11.18</strong><small>km/s</small></div>
+            <div class="result-card"><span>Orbital Velocity</span><strong id="physicsOrbit">7.91</strong><small>km/s</small></div>
+            <div class="result-card"><span>Mean Density</span><strong id="physicsDensity">5.51</strong><small>g/cm³</small></div>
+          </div>
+          <div class="result-grid" style="grid-template-columns:1fr;margin-top:20px;">
+            <div class="result-card"><span>Diameter</span><strong id="physicsDiameter">12742.018</strong><small>km</small></div>
+            <div class="result-card"><span>Circumference</span><strong id="physicsCircumference">40075.017</strong><small>km</small></div>
+            <div class="result-card"><span>Surface Area</span><strong id="physicsArea">510.1</strong><small>million km²</small></div>
+            <div class="result-card"><span>Volume</span><strong id="physicsVolume">1.08321e12</strong><small>km³</small></div>
+          </div>
+        </div>
       </div>
     </section>
 

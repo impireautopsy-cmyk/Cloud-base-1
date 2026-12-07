@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- EarthMetrics simplified icon — clean globe, no eyes/dots, for manifest and navbar -->
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="512" height="512">
+  <!-- Background circle -->
+  <circle cx="256" cy="256" r="235" fill="#07528c"/>
+  <!-- Simplified globe outline -->
+  <circle cx="256" cy="256" r="218" fill="none" stroke="#a5f0ff" stroke-width="12" stroke-linecap="round"/>
+  <!-- Equator -->
+  <circle cx="256" cy="256" r="180" fill="none" stroke="#7ce0b2" stroke-width="8" stroke-linecap="round"/>
+</svg>

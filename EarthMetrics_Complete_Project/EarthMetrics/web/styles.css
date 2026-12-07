@@ -46,6 +46,11 @@ nav a:hover,footer a:hover{color:var(--blue)}.icon-button{background:var(--surfa
 .hero-note{margin-top:24px;color:var(--muted);font-size:11px}
 .live-dot{display:inline-block;width:7px;height:7px;background:var(--green);border-radius:50%;margin-right:8px}
 .planet-wrap{height:380px;display:grid;place-items:center;position:relative}
+
+.physics-lab{margin-top:24px}.physics-lab .form-grid{grid-template-columns:1fr;margin-bottom:20px}.physics-lab .input-unit select{width:120px}.physics-lab .planet-presets{margin:20px 0}.physics-lab .planet-presets p{font-size:12px;color:var(--muted);margin:0 0 8px}.physics-lab .planet-presets button{background:var(--surface2);border:1px solid var(--line);color:var(--text);padding:8px 12px;font-size:12px;border-radius:6px;cursor:pointer}.physics-lab .planet-presets button:hover{background:var(--surface)}.physics-lab .result-grid{grid-template-columns:repeat(2,1fr);gap:12px}.physics-lab .result-grid .result-card{min-height:44px}.physics-lab .result-grid .result-card span{font-size:10px}.physics-lab .result-grid .result-card strong{font-size:16px}.
+
+/* Calculator keypad styles */
+.calculator-keypad{margin-top:24px;display:grid;grid-template-columns:repeat(5,1fr);gap:8px}.keypad-btn{background:var(--surface);border:1px solid var(--line);color:var(--text);padding:12px;font-size:16px;border-radius:6px;cursor:pointer;transition:background .2s}.keypad-btn:hover:not(:disabled){background:var(--surface2)}.keypad-btn:active{background:var(--blue);color:#04233b}.keypad-btn:disabled{opacity:.4;cursor:not-allowed}.keypad-row{display:grid;grid-template-columns:repeat(5,1fr);gap:8px}.keypad-operator{background:var(--green);color:#051721}.keypad-operator:hover{background:#6cda98}.keypad-equals{grid-column:span 2;background:var(--blue);color:#04233b}.keypad-equals:hover{background:#6c8ebf}.keypad-clear{grid-column:span 2;background:#ff5f57;color:white}.keypad-clear:hover{background:#ff7c75}
 .hero-planet{width:min(310px,75%);filter:drop-shadow(0 0 55px rgba(57,173,218,.32));z-index:1;animation:float 8s ease-in-out infinite}
 .orbit{position:absolute;border:1px solid rgba(110,197,230,.2);border-radius:50%;width:390px;height:160px;transform:rotate(-24deg)}
 .orbit-two{width:340px;height:230px;transform:rotate(53deg);border-color:rgba(110,197,230,.12)}
