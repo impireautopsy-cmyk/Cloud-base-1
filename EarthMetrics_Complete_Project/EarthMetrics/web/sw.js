@@ -1,4 +1,4 @@
-const CACHE="earthmetrics-v5";
+const CACHE="earthmetrics-v6";
 const ASSETS=[
 "./",
 "./index.html",

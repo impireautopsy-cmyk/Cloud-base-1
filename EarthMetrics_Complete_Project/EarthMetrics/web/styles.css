@@ -33,11 +33,11 @@
 
 /* Main content area — between header and tab bar */
 .app-main{
-  margin-top:64px;margin-bottom:calc(env(safe-area-inset-bottom)+56px);padding:0 clamp(20px,5vw,48px);max-width:1180px;margin-left:auto;margin-right:auto;min-height:calc(100vh-64px-env(safe-area-inset-top)-env(safe-area-inset-bottom)-56px)
+  margin-top:64px;margin-bottom:calc(env(safe-area-inset-bottom)+56px);padding:0 clamp(20px,5vw,48px);max-width:1100px;margin:0 auto;padding-inline:32px;min-height:calc(100vh-64px-env(safe-area-inset-top)-env(safe-area-inset-bottom)-56px)
 }
 
 /* Sections */
-.section{background:#091f38;padding:76px clamp(20px,5vw,48px);max-width:1180px;margin:0 auto}
+.section{background:#091f38;padding:76px clamp(20px,5vw,48px);max-width:1100px;margin:0 auto;padding-inline:32px}
 .section-heading{display:flex;flex-direction:column;gap:4px;margin-bottom:24px}
 .eyebrow{font-size:11px;text-transform:uppercase;letter-spacing:1px;color:var(--muted);margin-bottom:4px}
 .small-muted{font-size:11px;color:var(--muted)}
@@ -71,7 +71,7 @@
 .calc-history div{padding:2px 8px}
 
 /* Tool panels */
-.tool-panel{margin:20px 0}
+.tool-panel{margin:20px 0;padding-inline:32px}
 .tool-intro{display:flex;flex-direction:column;gap:4px;margin-bottom:16px}
 .physics-lab{margin:20px 0}
 .form-grid{display:grid;gap:12px;margin-bottom:16px}
@@ -98,7 +98,7 @@
 .weight-jump-tool .result-card small{color:var(--muted);font-size:10px}
 
 /* Legal links within app */
-.app-footer .legal-links li{margin:8px 0}
+.app-footer .legal-links li{margin:8px 0;padding-inline:32px}
 .app-footer .legal-links a{color:var(--blue);text-decoration:underline}
 
 /* Responsive: narrow phone screens */

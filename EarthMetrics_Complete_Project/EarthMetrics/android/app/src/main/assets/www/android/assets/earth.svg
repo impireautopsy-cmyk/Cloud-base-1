@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- EarthMetrics PWA icon — simplified 192x192/512x512 maskable icon -->
+<!-- This is a clean, symbolic representation suitable for app icons -->
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="512" height="512">
+  <!-- Background circle -->
+  <circle cx="256" cy="256" r="235" fill="#07528c"/>
+  <!-- Simplified globe outline -->
+  <circle cx="256" cy="256" r="218" fill="none" stroke="#a5f0ff" stroke-width="12" stroke-linecap="round"/>
+  <!-- Equator -->
+  <circle cx="256" cy="256" r="180" fill="none" stroke="#7ce0b2" stroke-width="8" stroke-linecap="round"/>
+  <!-- simplified continent suggestion -->
+  <path d="M256 180 c-40 0-70 30-70 70 s30 70 70 70 h76 v-76 H256z" fill="#26c6da" opacity=".4"/>
+  <!-- Eye/label mark -->
+  <circle cx="230" cy="230" r="8" fill="#ffffff"/>
+  <circle cx="282" cy="230" r="8" fill="#ffffff"/>
+</svg>

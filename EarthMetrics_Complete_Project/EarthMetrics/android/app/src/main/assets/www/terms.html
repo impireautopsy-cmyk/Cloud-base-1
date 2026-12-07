@@ -1,0 +1,126 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#071b32">
+  <title>EarthMetrics | Terms of Use</title>
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="icon" href="assets/earth.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body style="margin:0;background:var(--bg);font-family:'DM Sans',Arial,sans-serif;-webkit-tap-highlight-color:transparent">
+
+  <!-- Safe-area insets -->
+  <style>
+    :root {
+      --safe-area-top: env(safe-area-inset-top, 0px);
+      --safe-area-bottom: env(safe-area-inset-bottom, 0px);
+    }
+  </style>
+
+  <!-- App Shell: Fixed top header + fixed bottom nav -->
+  <div style="position:fixed;left:0;right:0;top:0;z-index:100;background:rgba(7,27,50,.94);padding:calc(var(--safe-area-top) + 8px) 0;height:64px;display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid var(--line)">
+    <div class="app-brand" style="display:flex;align-items:center;gap:8px;font:700 18px 'Space Grotesk',sans-serif;letter-spacing:-.4px;color:var(--text)">
+      <img src="assets/earth.svg" alt="" width="32" height="32">
+      <span>Earth<span class="accent">Metrics</span></span>
+    </div>
+    <button id="themeToggle" class="icon-button" aria-label="Switch colour theme" style="width:40px;height:40px;flex-shrink:0;padding:0;display:grid;place-items:center;font-size:20px;background:var(--surface);border:1px solid var(--line);border-radius:50;color:var(--text)">☾</button>
+  </div>
+
+  <main style="margin-top:64px;margin-bottom:calc(var(--safe-area-bottom) + 40px);padding:0 clamp(20px,5vw,48px);max-width:1180px;margin-left:auto;margin:right:auto">
+
+    <section class="section" style="background:#091f38;padding:76px clamp(20px,5vw,48px);max-width:1180px;margin:0 auto;padding-bottom:calc(var(--safe-area-bottom) + 20px)">
+      <div class="section-heading"><div><p class="eyebrow">TERMS OF USE</p><h2>Please read these terms</h2></div></div>
+
+      <div class="tool-panel" style="max-width:800px;margin:0 auto">
+        <div style="font-size:14px;line-height:1.8;color:var(--muted);margin:24px 0">
+          <p>These terms of use govern your use of the EarthMetrics educational calculator and its features. By accessing or using the site, you agree to these terms.</p>
+
+          <h3>Acceptance of terms</h3>
+          <p>By using EarthMetrics, you accept these terms of use. If you disagree with any part of the terms, you may not access or use the site.</p>
+
+          <h3>License permission</h3>
+          <p>You are granted a non-exclusive, non-transferable license to use EarthMetrics for personal, non-commercial educational purposes only. You may not reproduce, modify, distribute, or create derivative works from the site or its content without prior written permission.</p>
+
+          <h3>User conduct</h3>
+          <p>You agree not to use the site for any illegal or unauthorized purpose. You must be at least 13 years old to use the site. You are responsible for any content you submit or display on the site.</p>
+
+          <h3>Disclaimer of warranties</h3>
+          <p>EarthMetrics is provided "as is" without warranties of any kind, either express or implied. We do not warrant that the site will be uninterrupted, error-free, or that defects will be corrected.</p>
+
+          <h3>Limitation of liability</h3>
+          <p>To the maximum extent permitted by applicable law, EarthMetrics and its contributors shall not be liable for any indirect, incidental, special, consequential, or punitive damages, including without limitation loss of profits, data, or other intangible losses, resulting from your use of the service.</p>
+
+          <h3>Governing law</h3>
+          <p>These terms and your use of the service shall be governed by the laws of the jurisdiction where EarthMetrics is hosted, without regard to its conflict of law provisions.</p>
+
+          <p style="color:var(--muted);font-size:11px;margin-top:24px">Version 2.0 — Native app shell layout</p>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- Fixed bottom tab bar -->
+  <div style="position:fixed;left:0;right:0;bottom:0;z-index:90;background:rgba(7,27,50,.94);border-top:1px solid var(--line);height:56px;display:flex;align-items:center;justify-content:space-around;padding:0 8px">
+    <button class="app-tab" data-view="home"><span style="font-size:24px">🏠</span><span>Home</span></button>
+    <button class="app-tab" data-view="calculator"><span style="font-size:24px">🧮</span><span>Calculator</span></button>
+    <button class="app-tab" data-view="physics"><span style="font-size:24px">⚛️</span><span>Physics</span></button>
+    <button class="app-tab" data-view="planets"><span style="font-size:24px">🪐</span><span>Planets</span></button>
+    <button class="app-tab" data-view="more"><span style="font-size:24px">⚙️</span><span>More</span></button>
+  </div>
+
+  <script>
+    // View transition manager
+    const viewTransitions = () => {
+      const hash = window.location.hash || '#home';
+      const initialView = hash.replace('#', '');
+      showView(initialView);
+
+      document.querySelectorAll('.app-tab').forEach(tab => {
+        tab.addEventListener('click', () => {
+          const view = tab.dataset.view;
+          showView(view);
+          window.history.pushState({}, view, `#${view}`);
+        });
+      });
+
+      window.addEventListener('hashchange', (e) => {
+        const view = e.newURL.split('#')[1] || 'home';
+        showView(view);
+      });
+
+      function showView(viewName) {
+        document.querySelectorAll('[id^="view-"]').forEach(v => v.style.display = 'none');
+        document.querySelectorAll('.app-tab').forEach(t => t.classList.remove('active'));
+
+        const viewMap = {
+          'home': 'view-home',
+          'calculator': 'view-calculator',
+          'physics': 'view-physics',
+          'planets': 'view-planets',
+          'more': 'view-more'
+        };
+
+        const targetView = viewMap[viewName];
+        if (targetView) {
+          document.getElementById(targetView).style.display = 'block';
+          const tabs = document.querySelectorAll('.app-tab');
+          tabs.forEach(t => {
+            if (t.dataset.view === viewName) {
+              t.classList.add('active');
+            }
+          });
+        }
+      }
+    };
+
+    viewTransitions();
+
+    if ('serviceWorker' in navigator && location.protocol !== 'file:') {
+      window.addEventListener('load', () => navigator.serviceWorker.register('./sw.js').catch(() => {}));
+    }
+  </script>
+</body>
+</html>

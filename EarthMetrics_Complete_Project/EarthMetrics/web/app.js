@@ -400,8 +400,8 @@
   // (The HTML already has reset buttons; we wire them up here with specific selectors)
 
   const initResetButtons = () => {
-    // Earth dimensions reset — target the specific reset button in the earth panel
-    const resetEarthBtn = document.querySelector('#panel-earth .secondary-button[style*="margin-top:12px"]');
+    // Earth dimensions reset — target reset button by data attribute
+    const resetEarthBtn = document.querySelector('#panel-earth [data-reset="earth"]');
     if (resetEarthBtn) {
       resetEarthBtn.addEventListener("click", () => {
         $("radiusInput").value = "6371.0088";
@@ -411,8 +411,8 @@
       });
     }
 
-    // Unit converter reset — the reset button is the second one in the convert panel
-    const resetConvertBtn = document.querySelector('#panel-convert .secondary-button');
+    // Unit converter reset — target reset button by data attribute
+    const resetConvertBtn = document.querySelector('#panel-convert [data-reset="convert"]');
     if (resetConvertBtn) {
       resetConvertBtn.addEventListener("click", () => {
         $("convertValue").value = "1";
@@ -421,8 +421,8 @@
       });
     }
 
-    // Percentage reset — the reset button in the percent panel
-    const resetPercentBtn = document.querySelector('#panel-percent .secondary-button');
+    // Percentage reset — target reset button by data attribute
+    const resetPercentBtn = document.querySelector('#panel-percent [data-reset="percent"]');
     if (resetPercentBtn) {
       resetPercentBtn.addEventListener("click", () => {
         $("percentMode").value = "of";
@@ -434,8 +434,8 @@
       });
     }
 
-    // Math reset — the reset button in the math panel (last one with margin-top:8px)
-    const resetMathBtn = document.querySelector('#panel-math .secondary-button:last-child');
+    // Math reset — target reset button by data attribute
+    const resetMathBtn = document.querySelector('#panel-math [data-reset="math"]');
     if (resetMathBtn) {
       resetMathBtn.addEventListener("click", () => {
         $("mathExpression").value = "(12 + 8) * 3";

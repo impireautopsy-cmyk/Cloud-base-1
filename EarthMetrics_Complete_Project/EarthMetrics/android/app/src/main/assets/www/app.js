@@ -20,6 +20,44 @@
     return new Intl.NumberFormat(undefined,{maximumSignificantDigits:max}).format(n);
   };
 
+  // Physical constants
+  const G = 6.67430e-11; // gravitational constant N·m²/kg²
+  const EARTH_MASS_KG = 5.9722e24;
+  const EARTH_RADIUS_M = 6371008.8; // metres
+  const EARTH_G = 9.805; // m/s²
+
+  // Physics calculations
+  const calcSurfaceGravity = (massKg, radiusM) => {
+    const g = G * massKg / (radiusM * radiusM); // m/s²
+    const earthGs = g / EARTH_G;
+    return {g, earthGs};
+  };
+
+  const calcEscapeVelocity = (massKg, radiusM) => {
+    const v = Math.sqrt(2 * G * massKg / radiusM) / 1000; // km/s
+    return v;
+  };
+
+  const calcOrbitalVelocity = (massKg, radiusM) => {
+    const v = Math.sqrt(G * massKg / radiusM) / 1000; // km/s
+    return v;
+  };
+
+  const calcMeanDensity = (massKg, radiusM) => {
+    const volume = (4/3) * Math.PI * Math.pow(radiusM, 3); // m³
+    const densityKgPerM3 = massKg / volume; // kg/m³
+    const densitygPerCm3 = densityKgPerM3 / 1000; // g/cm³
+    return {densityKgPerM3, densitygPerCm3};
+  };
+
+  const calcDiameter = (radiusM) => 2 * radiusM;
+
+  const calcCircumference = (radiusM) => 2 * Math.PI * radiusM;
+
+  const calcSurfaceArea = (radiusM) => 4 * Math.PI * Math.pow(radiusM, 2);
+
+  const calcVolume = (radiusM) => (4/3) * Math.PI * Math.pow(radiusM, 3);
+
   // Read input value — returns NaN for empty/non-numeric
   const read = (id) => {
     const val = $(id).value;
@@ -288,12 +326,84 @@
     }
   };
 
+  // Set preset planet values
+  const setPresetPlanet = (planet) => {
+    const presetData = {
+      earth: {mass: EARTH_MASS_KG, radius: EARTH_RADIUS_M, massUnit: "kg", radiusUnit: "m"},
+      moon: {mass: 7.342e22, radius: 1737100, massUnit: "kg", radiusUnit: "m"},
+      mars: {mass: 6.4171e23, radius: 3389500, massUnit: "kg", radiusUnit: "m"},
+      jupiter: {mass: 1.8982e27, radius: 69911000, massUnit: "kg", radiusUnit: "m"},
+      sun: {mass: 1.989e30, radius: 695700000, massUnit: "kg", radiusUnit: "m"}
+    };
+
+    const data = presetData[planet] || presetData.earth;
+    $("physicsMass").value = data.mass;
+    $("physicsMassUnit").value = data.massUnit;
+    $("physicsRadius").value = data.radius;
+    $("physicsRadiusUnit").value = data.radiusUnit;
+    updatePhysicsLab();
+  };
+
+  // Physics lab calculations
+  const updatePhysicsLab = () => {
+    const massVal = read("physicsMass");
+    const radiusVal = read("physicsRadius");
+    const massUnit = $("physicsMassUnit").value;
+    const radiusUnit = $("physicsRadiusUnit").value;
+
+    // Convert mass to kg
+    let massKg = massVal;
+    if (massUnit === "M⊕") massKg = massVal * EARTH_MASS_KG;
+    else if (massUnit === "t") massKg = massVal * 1000;
+    else if (massUnit === "Msun") massKg = massVal * 1.989e30;
+
+    // Convert radius to metres
+    let radiusM = radiusVal;
+    if (radiusUnit === "m") radiusM = radiusVal;
+    else if (radiusUnit === "km") radiusM = radiusVal * 1000;
+    else if (radiusUnit === "R⊕") radiusM = radiusVal * EARTH_RADIUS_M;
+
+    if (!(radiusM > 0) || !Number.isFinite(radiusM)) {
+      $("physicsGravity").textContent = "—";
+      $("physicsEscape").textContent = "—";
+      $("physicsOrbit").textContent = "—";
+      $("physicsDensity").textContent = "—";
+      $("physicsDiameter").textContent = "—";
+      $("physicsCircumference").textContent = "—";
+      $("physicsArea").textContent = "—";
+      $("physicsVolume").textContent = "—";
+      return;
+    }
+
+    // Calculate all properties
+    const {g, earthGs} = calcSurfaceGravity(massKg, radiusM);
+    const escapeV = calcEscapeVelocity(massKg, radiusM);
+    const orbitV = calcOrbitalVelocity(massKg, radiusM);
+    const {densityKgPerM3, densitygPerCm3} = calcMeanDensity(massKg, radiusM);
+    const diameter = calcDiameter(radiusM);
+    const circumference = calcCircumference(radiusM);
+    const area = calcSurfaceArea(radiusM);
+    const volume = calcVolume(radiusM); // need to add this
+
+    $("physicsGravity").textContent = `${fmt(g,4)} (${fmt(earthGs,2)} G's)`;
+    $("physicsEscape").textContent = fmt(escapeV,4);
+    $("physicsOrbit").textContent = fmt(orbitV,4);
+    $("physicsDensity").textContent = fmt(densitygPerCm3,3);
+    $("physicsDiameter").textContent = fmt(diameter,0);
+    $("physicsCircumference").textContent = fmt(circumference,0);
+    $("physicsArea").textContent = fmt(area/1e12,3);
+    $("physicsVolume").textContent = fmt(volume/1e15,3);
+  };
+
   // --- Reset buttons for all calculators ---
+  // Add data-reset attribute to all reset buttons in HTML for robust event delegation
+  // (The HTML already has reset buttons; we wire them up here with specific selectors)
+
   const initResetButtons = () => {
-    // Earth dimensions reset
-    const resetEarth = $("earthResults")?.previousElementSibling?.querySelector(".secondary-button");
-    if (resetEarth) {
-      resetEarth.addEventListener("click", () => {
+    // Earth dimensions reset — target reset button by data attribute
+    const resetEarthBtn = document.querySelector('#panel-earth [data-reset="earth"]');
+    if (resetEarthBtn) {
+      resetEarthBtn.addEventListener("click", () => {
         $("radiusInput").value = "6371.0088";
         $("radiusUnit").value = "km";
         $("dimensionChoice").value = "all";
@@ -301,20 +411,20 @@
       });
     }
 
-    // Unit converter reset
-    const resetConvert = $("conversionResult")?.previousElementSibling;
-    if (resetConvert && resetConvert.classList.contains("secondary-button")) {
-      resetConvert.addEventListener("click", () => {
+    // Unit converter reset — target reset button by data attribute
+    const resetConvertBtn = document.querySelector('#panel-convert [data-reset="convert"]');
+    if (resetConvertBtn) {
+      resetConvertBtn.addEventListener("click", () => {
         $("convertValue").value = "1";
         $("conversionType").value = "length";
         setUnitOptions();
       });
     }
 
-    // Percentage reset
-    const resetPercent = $("percentResult")?.previousElementSibling;
-    if (resetPercent && resetPercent.classList.contains("secondary-button")) {
-      resetPercent.addEventListener("click", () => {
+    // Percentage reset — target reset button by data attribute
+    const resetPercentBtn = document.querySelector('#panel-percent [data-reset="percent"]');
+    if (resetPercentBtn) {
+      resetPercentBtn.addEventListener("click", () => {
         $("percentMode").value = "of";
         $("percentA").value = "25";
         $("percentB").value = "100";
@@ -324,10 +434,10 @@
       });
     }
 
-    // Math reset
-    const resetMath = document.querySelector(".secondary-button[style*='margin-top:8px']");
-    if (resetMath) {
-      resetMath.addEventListener("click", () => {
+    // Math reset — target reset button by data attribute
+    const resetMathBtn = document.querySelector('#panel-math [data-reset="math"]');
+    if (resetMathBtn) {
+      resetMathBtn.addEventListener("click", () => {
         $("mathExpression").value = "(12 + 8) * 3";
         mathCalc();
       });
@@ -345,8 +455,142 @@
   ["percentMode", "percentA", "percentB", "percentC"].forEach(id => $(id).addEventListener("input", percentCalc));
   $("calculateMath").addEventListener("click", mathCalc);
   $("mathExpression").addEventListener("keydown", e => { if (e.key === "Enter") mathCalc(); });
+
+  // Calculator keypad — append values, backspace, clear, =
+  const mathInput = $("mathExpression");
+  document.querySelectorAll(".keypad-btn").forEach(btn => {
+    btn.addEventListener("click", () => {
+      const key = btn.dataset.key;
+      if (key === "c") {
+        mathInput.value = "";
+      } else if (key === "←") {
+        mathInput.value = mathInput.value.slice(0, -1);
+      } else if (key === "=" || key === "enter") {
+        mathCalc();
+      } else {
+        mathInput.value += key;
+      }
+    });
+  });
+
+  // Handle Enter key while focused on the math expression
+  mathInput.addEventListener("keydown", e => { if (e.key === "Enter") mathCalc(); });
+
+  // Physics lab event listeners
+  ["physicsMass", "physicsMassUnit", "physicsRadius", "physicsRadiusUnit"].forEach(id => $(id).addEventListener("input", updatePhysicsLab));
+  ["preset-btn"].forEach(btn => btn.addEventListener("click", (e) => {
+    const planet = e.target.dataset.planet;
+    setPresetPlanet(planet);
+  }));
+
+  // Weight & Jump on Other Worlds tool
+  const GRAVITY = {
+    mercury: 3.7,   // m/s²
+    venus: 8.87,
+    earth: 9.805,
+    mars: 3.71,
+    jupiter: 24.79,
+    saturn: 10.44,
+    uranus: 8.69,
+    neptune: 11.15,
+    moon: 1.62,
+    sun: 274
+  };
+
+  const planetRadius = {
+    mercury: 2439.7,    // km
+    venus: 6051.9,
+    earth: 6371.0,
+    mars: 3389.5,
+    jupiter: 69911.0,
+    saturn: 58232.0,
+    uranus: 25362.0,
+    neptune: 24622.0,
+    moon: 1737.1,
+    sun: 695700.0
+  };
+
+  const initWeightJump = () => {
+    const calculateWeightAndJump = () => {
+      const earthWeight = readWeightInput();
+      const jumpHeight = readJumpInput();
+      if (isNaN(earthWeight) || isNaN(jumpHeight)) {
+        updateWeightJumpDisplay({});
+        return;
+      }
+
+      // Convert weight to kg if in lbs
+      const weightKg = weightUnit === "lb" ? earthWeight * 0.45359237 : earthWeight;
+
+      // Calculate surface gravity for each planet (relative to Earth's g)
+      const results = {};
+      for (const [planet, gravity] of Object.entries(GRAVITY)) {
+        const earthGs = gravity / EARTH_G;
+        const weightOnPlanet = (weightKg * earthGs).toFixed(2);
+
+        // Jump height scales inversely with gravity
+        // Earth jump: jumpHeight cm at Earth gravity
+        // On planet: jumpHeight / earthGs (since lower gravity = higher jump)
+        const jumpOnPlanet = (jumpHeight / earthGs).toFixed(1);
+
+        results[planet] = { weightKg: weightOnPlanet, jump: jumpOnPlanet };
+      }
+      updateWeightJumpDisplay(results);
+    };
+
+    const readWeightInput = () => {
+      const val = $("earthWeight").value;
+      return val === "" ? NaN : Number(val);
+    };
+
+    const readJumpInput = () => {
+      const val = $("jumpHeight").value;
+      return val === "" ? NaN : Number(val);
+    };
+
+    const updateWeightJumpDisplay = (results) => {
+      const planets = ["mercury", "venus", "earth", "mars", "jupiter", "saturn", "uranus", "neptune", "moon", "sun"];
+      planets.forEach(planet => {
+        const r = results[planet];
+        const elW = $(`weight${planet.charAt(0).toUpperCase() + planet.slice(1)}`);
+        const elJ = $(`jump${planet.charAt(0).toUpperCase() + planet.slice(1)}`);
+        if (elW) elW.textContent = r ? r.weightKg : "—";
+        if (elJ) elJ.textContent = r ? `${r.jump} cm` : "—";
+      });
+    };
+
+    // Add event listeners
+    $("earthWeight").addEventListener("input", calculateWeightAndJump);
+    $("weightUnit").addEventListener("input", calculateWeightAndJump);
+    $("jumpHeight").addEventListener("input", calculateWeightAndJump);
+    $("jumpUnit").addEventListener("input", calculateWeightAndJump);
+
+    // Initialize
+    calculateWeightAndJump();
+  };
+
+  initWeightJump();
+
   $("themeToggle").addEventListener("click", toggleTheme);
   $("year").textContent = new Date().getFullYear();
+
+  // Tab switching for calculator panels
+  document.querySelectorAll(".tab").forEach(btn => {
+    btn.addEventListener("click", () => {
+      document.querySelectorAll(".tab").forEach(b => {
+        b.classList.toggle("active", b === btn);
+        b.setAttribute("aria-selected", b === btn ? "true" : "false");
+      });
+      document.querySelectorAll(".tool-panel").forEach(p => {
+        p.hidden = p.id !== "panel-" + btn.dataset.tab;
+        p.classList.toggle("active", !p.hidden);
+      });
+      // Update physics lab if switching to physics tab
+      if (btn.dataset.tab === "physics") {
+        updatePhysicsLab();
+      }
+    });
+  });
 
   // Initialize all calculators on load
   earthCalc();
