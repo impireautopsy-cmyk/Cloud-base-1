@@ -230,19 +230,35 @@
       $(`${key}Orbit`).textContent = stats.orbitalSpeed;
     });
 
-    // Tab switching
-    document.querySelectorAll(".tab").forEach(btn => {
-      btn.addEventListener("click", () => {
-        document.querySelectorAll(".tab").forEach(b => {
-          b.classList.toggle("active", b === btn);
-          b.setAttribute("aria-selected", b === btn ? "true" : "false");
-        });
-        document.querySelectorAll(".tool-panel").forEach(p => {
-          p.hidden = p.id !== "panel-" + btn.dataset.tab;
-          p.classList.toggle("active", !p.hidden);
+    // Fix tab switching — explicit class management instead of toggle pattern
+    const setupPlanetTabSwitching = () => {
+      document.querySelectorAll(".tab").forEach(btn => {
+        btn.addEventListener("click", () => {
+          // Explicitly remove active from all tabs
+          document.querySelectorAll(".tab").forEach(b => {
+            b.classList.remove("active");
+            b.setAttribute("aria-selected", "false");
+          });
+          // Add active to clicked tab only
+          btn.classList.add("active");
+          btn.setAttribute("aria-selected", "true");
+
+          // Hide all panels, show only the clicked one
+          document.querySelectorAll(".tool-panel").forEach(p => {
+            p.hidden = true;
+            p.classList.remove("active");
+          });
+          const targetPanel = document.getElementById("panel-" + btn.dataset.tab);
+          if (targetPanel) {
+            targetPanel.hidden = false;
+            targetPanel.classList.add("active");
+          }
         });
       });
-    });
+    };
+
+    // Initialize planet tab switching on load
+    setupPlanetTabSwitching();
 
     // Set planet data in the active tab panels
     document.querySelectorAll(".form-grid input").forEach(input => {

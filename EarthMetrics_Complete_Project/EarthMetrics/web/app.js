@@ -396,11 +396,14 @@
   };
 
   // --- Reset buttons for all calculators ---
+  // Add data-reset attribute to all reset buttons in HTML for robust event delegation
+  // (The HTML already has reset buttons; we wire them up here with specific selectors)
+
   const initResetButtons = () => {
-    // Earth dimensions reset
-    const resetEarth = $("earthResults")?.previousElementSibling?.querySelector(".secondary-button");
-    if (resetEarth) {
-      resetEarth.addEventListener("click", () => {
+    // Earth dimensions reset — target the specific reset button in the earth panel
+    const resetEarthBtn = document.querySelector('#panel-earth .secondary-button[style*="margin-top:12px"]');
+    if (resetEarthBtn) {
+      resetEarthBtn.addEventListener("click", () => {
         $("radiusInput").value = "6371.0088";
         $("radiusUnit").value = "km";
         $("dimensionChoice").value = "all";
@@ -408,20 +411,20 @@
       });
     }
 
-    // Unit converter reset
-    const resetConvert = $("conversionResult")?.previousElementSibling;
-    if (resetConvert && resetConvert.classList.contains("secondary-button")) {
-      resetConvert.addEventListener("click", () => {
+    // Unit converter reset — the reset button is the second one in the convert panel
+    const resetConvertBtn = document.querySelector('#panel-convert .secondary-button');
+    if (resetConvertBtn) {
+      resetConvertBtn.addEventListener("click", () => {
         $("convertValue").value = "1";
         $("conversionType").value = "length";
         setUnitOptions();
       });
     }
 
-    // Percentage reset
-    const resetPercent = $("percentResult")?.previousElementSibling;
-    if (resetPercent && resetPercent.classList.contains("secondary-button")) {
-      resetPercent.addEventListener("click", () => {
+    // Percentage reset — the reset button in the percent panel
+    const resetPercentBtn = document.querySelector('#panel-percent .secondary-button');
+    if (resetPercentBtn) {
+      resetPercentBtn.addEventListener("click", () => {
         $("percentMode").value = "of";
         $("percentA").value = "25";
         $("percentB").value = "100";
@@ -431,10 +434,10 @@
       });
     }
 
-    // Math reset
-    const resetMath = document.querySelector(".secondary-button[style*='margin-top:8px']");
-    if (resetMath) {
-      resetMath.addEventListener("click", () => {
+    // Math reset — the reset button in the math panel (last one with margin-top:8px)
+    const resetMathBtn = document.querySelector('#panel-math .secondary-button:last-child');
+    if (resetMathBtn) {
+      resetMathBtn.addEventListener("click", () => {
         $("mathExpression").value = "(12 + 8) * 3";
         mathCalc();
       });
@@ -550,7 +553,9 @@
       planets.forEach(planet => {
         const r = results[planet];
         const elW = $(`weight${planet.charAt(0).toUpperCase() + planet.slice(1)}`);
+        const elJ = $(`jump${planet.charAt(0).toUpperCase() + planet.slice(1)}`);
         if (elW) elW.textContent = r ? r.weightKg : "—";
+        if (elJ) elJ.textContent = r ? `${r.jump} cm` : "—";
       });
     };
 

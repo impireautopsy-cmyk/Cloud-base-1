@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#071b32">
+  <title>EarthMetrics | Terms of Use</title>
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="icon" href="assets/earth.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <!-- Skip to content link -->
+  <a href="#main-content" class="skip-link">Skip to main content</a>
+
+  <header class="topbar" role="banner">
+    <a class="brand" href="../index.html" aria-label="EarthMetrics home">
+      <img src="assets/earth.svg" alt="" width="38" height="38">
+      <span>Earth<span class="accent">Metrics</span></span>
+    </a>
+
+    <nav aria-label="Main navigation" id="mainNav">
+      <a href="../index.html" class="nav-link">Overview</a><a href="planets.html" class="nav-link">Planets</a>
+      <a href="climate-data.html" class="nav-link">Climate</a><a href="methodology.html" class="nav-link">Methodology</a>
+      <a href="terms.html" class="nav-link active">Terms</a>
+    </nav>
+
+    <button id="themeToggle" class="icon-button" aria-label="Switch colour theme" title="Switch theme">☾</button>
+  </header>
+
+  <main id="main-content">
+    <section class="section" style="background:#091f38;">
+      <div class="section-heading"><div><p class="eyebrow">TERMS OF USE</p><h2>Please read these terms</h2></div></div>
+
+      <div class="tool-panel" style="max-width:800px;margin:0 auto;">
+        <div style="font-size:14px;line-height:1.8;color:var(--muted);margin:24px 0">
+          <p>These terms of use govern your use of the EarthMetrics educational calculator website and its features. By accessing or using the site, you agree to these terms.</p>
+
+          <h3>Acceptance of terms</h3>
+          <p>By using EarthMetrics, you accept these terms of use. If you disagree with any part of the terms, you may not access or use the site.</p>
+
+          <h3>License permission</h3>
+          <p>You are granted a non-exclusive, non-transferable license to use EarthMetrics for personal, non-commercial educational purposes only. You may not reproduce, modify, distribute, or create derivative works from the site or its content without prior written permission.</p>
+
+          <h3>User conduct</h3>
+          <p>You agree not to use the site for any illegal or unauthorized purpose. You must be at least 13 years old to use the site. You are responsible for any content you submit or display on the site.</p>
+
+          <h3>Disclaimer of warranties</h3>
+          <p>EarthMetrics is provided "as is" without warranties of any kind, either express or implied. We do not warrant that the site will be uninterrupted, error-free, or that defects will be corrected.</p>
+
+          <h3>Limitation of liability</h3>
+          <p>To the maximum extent permitted by applicable law, EarthMetrics and its contributors shall not be liable for any indirect, incidental, special, consequential, or punitive damages, including without limitation loss of profits, data, or other intangible losses, resulting from your use of the service.</p>
+
+          <h3>Governing law</h3>
+          <p>These terms and your use of the service shall be governed by the laws of the jurisdiction where EarthMetrics is hosted, without regard to its conflict of law provisions.</p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer style="background:var(--bg);border-top:1px solid var(--line);padding:22px max(8vw,24px);display:flex;justify-content:space-between;gap:15px;color:var(--muted);font-size:10px">
+    <span>© <span id="year"></span> EarthMetrics</span><span>Educational tool • Values are approximate</span>
+    <nav style="display:flex;gap:16px">
+      <a href="planets.html">Planets</a><a href="climate-data.html">Climate Data</a><a href="methodology.html">Methodology</a><a href="privacy.html">Privacy</a><a href="terms.html">Terms</a><a href="contact.html">Contact</a>
+    </nav><a href="#home">Back to top ↑</a>
+  </footer>
+
+  <script src="app.js"></script>
+  <script>
+    $( "year" ).textContent = new Date().getFullYear();
+  </script>
+</body>
+</html>

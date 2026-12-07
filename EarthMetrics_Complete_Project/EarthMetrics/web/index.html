@@ -70,6 +70,7 @@
       </div>
 
       <div class="tool-panel active" id="panel-earth" role="tabpanel">
+        <!-- Remove the closing div here and let the edit close properly -->
         <div class="tool-intro"><div><p class="eyebrow">01 / PLANET MODEL</p><h3>Calculate Earth's dimensions</h3><p>Change the radius to see how the ideal spherical model changes. The default is Earth's mean radius.</p></div><div class="mini-earth">🌍</div></div>
         <div class="form-grid">
           <div class="input-group">
@@ -131,45 +132,74 @@
       </div>
 
       <div class="tool-panel" id="panel-math" role="tabpanel" hidden>
-        <div class="tool-intro"><div><p class="eyebrow">04 / QUICK MATH</p><h3>Basic scientific maths</h3><p>Evaluate a basic expression with numbers and +, −, ×, ÷, parentheses and powers.</p></div><div class="mini-earth">∑</div></div>
+        <div class="tool-intro"><div><p class="eyebrow">04 / QUICK MATH</p><h3>Scientific calculator</h3><p>Two-line LCD display with formula history and scientific functions.</p></div><div class="mini-earth">∑</div></div>
+
+        <!-- 2-line LCD display -->
+        <div class="lcd-display" style="background:var(--surface2);border:1px solid var(--line);border-radius:8px;padding:12px 16px;margin:12px 0;text-align:right;color:var(--muted);font-family:monospace;font-size:13px;min-height:36px;display:flex;align-items:center;justify-content:space-between;">
+          <div class="formula-line" style="flex:1;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;padding-right:8px;">(12 + 8) * 3</div>
+          <div class="result-line" style="flex:1;color:var(--text);padding-left:8px;">60</div>
+        </div>
+
+        <!-- Mode selector bar -->
+        <div class="mode-selector" style="display:flex;gap:2px;margin:8px 0;background:var(--surface2);border:1px solid var(--line);border-radius:6px;padding:2px">
+          <button class="mode-btn active" data-mode="calculate">Calculate</button>
+          <button class="mode-btn" data-mode="constants">Physics Const.</button>
+          <button class="mode-btn" data-mode="ratio">Ratio/Percent</button>
+        </div>
+
+        <!-- SHIFT toggle bar -->
+        <div class="shift-toggle" style="display:flex;gap:4px;margin:12px 0;background:var(--surface2);border:1px solid var(--line);border-radius:6;padding:4px">
+          <button class="keypad-btn shift-on" data-shift="true" style="flex:1;padding:8px;font-size:12px;background:var(--blue);color:#04233b;border-radius:4px 0 0 4px;">SHIFT</button>
+          <button class="keypad-btn" style="flex:1;padding:8px;font-size:12px;border-radius:0 4px 4px 0;">ALPHA</button>
+        </div>
+
+        <!-- ClassWiz-style calculator keypad -->
         <div class="calculator-keypad">
           <div class="keypad-row">
-            <button class="keypad-btn" data-key="c">AC</button>
+            <button class="keypad-btn keypad-clear" data-key="AC">AC</button>
             <button class="keypad-btn" data-key="←">←</button>
-            <button class="keypad-btn keypad-operator" data-key="÷">÷</button>
-            <button class="keypad-btn keypad-operator" data-key="×">×</button>
-            <button class="keypad-btn" data-key="π">π</button>
+            <button class="keypad-btn keypad-operator" data-key="π">π</button>
+            <button class="keypad-btn keypad-operator" data-key="log">log</button>
+            <button class="keypad-btn" data-key="x²">x²</button>
           </div>
           <div class="keypad-row">
             <button class="keypad-btn" data-key="7">7</button>
             <button class="keypad-btn" data-key="8">8</button>
             <button class="keypad-btn" data-key="9">9</button>
-            <button class="keypad-btn keypad-operator" data-key="-">-</button>
-            <button class="keypad-btn keypad-operator" data-key="+">+</button>
+            <button class="keypad-btn keypad-operator" data-key="×">×</button>
+            <button class="keypad-btn" data-key="sin">sin</button>
           </div>
           <div class="keypad-row">
             <button class="keypad-btn" data-key="4">4</button>
             <button class="keypad-btn" data-key="5">5</button>
             <button class="keypad-btn" data-key="6">6</button>
-            <button class="keypad-btn keypad-operator" data-key="^">^</button>
-            <button class="keypad-btn" data-key="√">√</button>
+            <button class="keypad-btn keypad-operator" data-key="-">-</button>
+            <button class="keypad-btn" data-key="cos">cos</button>
           </div>
           <div class="keypad-row">
             <button class="keypad-btn" data-key="1">1</button>
             <button class="keypad-btn" data-key="2">2</button>
             <button class="keypad-btn" data-key="3">3</button>
-            <button class="keypad-btn keypad-operator" data-key="log">log</button>
-            <button class="keypad-btn" data-key="sin">sin</button>
+            <button class="keypad-btn keypad-operator" data-key="+">+</button>
+            <button class="keypad-btn" data-key="tan">tan</button>
           </div>
           <div class="keypad-row">
+            <button class="keypad-btn keypad-shift" data-key="×10ˣ">×10ˣ</button>
             <button class="keypad-btn" data-key="0">0</button>
             <button class="keypad-btn" data-key=".">.</button>
-            <button class="keypad-btn keypad-equals" data-key="=">=</button>
-            <button class="keypad-btn keypad-clear" data-key="clear">Clear</button>
-            <button class="keypad-btn keypad-equals" data-key="enter">=</button>
+            <button class="keypad-btn keypad-equals" data-key="EXE">EXE</button>
+            <button class="keypad-btn" data-key="ANS">Ans</button>
           </div>
         </div>
-        <label>Expression<input id="mathExpression" type="text" inputmode="decimal" value="(12 + 8) * 3" autocomplete="off"></label>
+
+        <!-- History list -->
+        <div class="calc-history" style="margin:12px 0;padding:8px 0 0;max-height:120px;overflow:auto;background:var(--surface);border:1px solid var(--line);border-radius:6px;font-size:12px;color:var(--muted);">
+          <div style="padding:4px 8px;font-size:10px;color:var(--muted);">History</div>
+          <div style="padding:2px 8px;">(12 + 8) * 3 = 60</div>
+          <div style="padding:2px 8px;">25 - 10 = 15</div>
+        </div>
+
+        <label>Expression<input id="mathExpression" type="text" inputmode="decimal" value="(12 + 8) * 3" autocomplete="off" style="display:none;"></label>
         <button class="primary-button compact" id="calculateMath">Calculate</button>
         <div class="single-result" id="mathResult" aria-live="polite">Result: 60</div>
         <p class="formula-note">For safety, this calculator accepts only basic arithmetic characters. It does not run JavaScript code.</p>
@@ -236,14 +266,14 @@
               </div>
             </div>
             <div style="display:grid;grid-template-columns:repeat(2,1fr);gap:12px;">
-              <div class="result-card"><span>Mercury</span><strong id="weightMercury">—</strong><small>kg & jump</small></div>
-              <div class="result-card"><span>Venus</span><strong id="weightVenus">—</strong><small>kg & jump</small></div>
-              <div class="result-card"><span>Mars</span><strong id="weightMars">—</strong><small>kg & jump</small></div>
-              <div class="result-card"><span>Jupiter</span><strong id="weightJupiter">—</strong><small>kg & jump</small></div>
+              <div class="result-card"><span>Mercury</span><strong id="weightMercury">—</strong><small id="jumpMercury">—</small></div>
+              <div class="result-card"><span>Venus</span><strong id="weightVenus">—</strong><small id="jumpVenus">—</small></div>
+              <div class="result-card"><span>Mars</span><strong id="weightMars">—</strong><small id="jumpMars">—</small></div>
+              <div class="result-card"><span>Jupiter</span><strong id="weightJupiter">—</strong><small id="jumpJupiter">—</small></div>
             </div>
             <div style="display:grid;grid-template-columns:repeat(2,1fr);gap:12px;margin-top:12px">
-              <div class="result-card"><span>Moon</span><strong id="weightMoon">—</strong><small>kg & jump</small></div>
-              <div class="result-card"><span>Sun</span><strong id="weightSun">—</strong><small>kg & jump</small></div>
+              <div class="result-card"><span>Moon</span><strong id="weightMoon">—</strong><small id="jumpMoon">—</small></div>
+              <div class="result-card"><span>Sun</span><strong id="weightSun">—</strong><small id="jumpSun">—</small></div>
             </div>
           </div>
           <div class="result-grid" style="grid-template-columns:repeat(2,1fr);gap:12px;margin-top:20px;">
@@ -290,9 +320,39 @@
 
   <script src="app.js"></script>
   <script>
+    // Fix tab switching — explicit class management instead of toggle pattern
+    const setupTabSwitching = () => {
+      document.querySelectorAll(".tab").forEach(btn => {
+        btn.addEventListener("click", () => {
+          // Explicitly remove active from all tabs
+          document.querySelectorAll(".tab").forEach(b => {
+            b.classList.remove("active");
+            b.setAttribute("aria-selected", "false");
+          });
+          // Add active to clicked tab only
+          btn.classList.add("active");
+          btn.setAttribute("aria-selected", "true");
+
+          // Hide all panels, show only the clicked one
+          document.querySelectorAll(".tool-panel").forEach(p => {
+            p.hidden = true;
+            p.classList.remove("active");
+          });
+          const targetPanel = document.getElementById("panel-" + btn.dataset.tab);
+          if (targetPanel) {
+            targetPanel.hidden = false;
+            targetPanel.classList.add("active");
+          }
+        });
+      });
+    };
+
     if ('serviceWorker' in navigator && location.protocol !== 'file:') {
       window.addEventListener('load', () => navigator.serviceWorker.register('./sw.js').catch(() => {}));
     }
+
+    // Initialize tab switching on load
+    setupTabSwitching();
   </script>
 </body>
 </html>
