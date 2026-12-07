@@ -7,7 +7,7 @@
   <meta name="description" content="EarthMetrics: explore Earth's dimensions, scientific calculations and unit conversions.">
   <title>EarthMetrics | Earth Measurement & Science</title>
   <link rel="manifest" href="manifest.webmanifest">
-  <link rel="icon" href="assets/earth.svg" type="image/svg+xml">
+  <link rel="icon" href="assets/icon.svg" type="image/svg+xml">
   <link rel="stylesheet" href="styles.css">
 </head>
 <body>
@@ -26,8 +26,7 @@
     </button>
 
     <nav aria-label="Main navigation" id="mainNav">
-      <a href="#dashboard" class="nav-link">Overview</a><a href="#calculators" class="nav-link">Calculators</a>
-      <a href="#facts" class="nav-link">Earth facts</a><a href="#about" class="nav-link">About</a>
+      <a href="planets.html" class="nav-link">Planets</a><a href="climate-data.html" class="nav-link">Climate</a><a href="methodology.html" class="nav-link">Methodology</a><a href="#dashboard" class="nav-link">Overview</a><a href="#calculators" class="nav-link">Calculators</a><a href="#facts" class="nav-link">Earth facts</a><a href="#about" class="nav-link">About</a>
     </nav>
 
     <button id="themeToggle" class="icon-button" aria-label="Switch colour theme" title="Switch theme">☾</button>
@@ -44,7 +43,7 @@
       </div>
       <div class="planet-wrap" aria-label="Illustration of planet Earth">
         <div class="orbit orbit-one"></div><div class="orbit orbit-two"></div>
-        <img class="hero-planet" src="assets/earth.svg" alt="Illustration of Earth showing blue oceans and green continents">
+        <img class="hero-planet" src="assets/earth-hero.svg" alt="Illustration of Earth showing blue oceans and green continents">
         <span class="planet-label label-top">EARTH / 01</span>
         <span class="planet-label label-bottom">OUR HOME PLANET</span>
       </div>
@@ -164,7 +163,7 @@
     </section>
     <section id="about" class="about-strip"><div><p class="eyebrow">ABOUT EARTHMETRICS</p><h2>Understand the numbers.<br>Understand the planet.</h2></div><p>EarthMetrics is an educational calculator for exploring Earth's measurements and everyday mathematical relationships. It is designed to be clear, useful and available offline.</p></section>
   </main>
-  <footer><span>© <span id="year"></span> EarthMetrics</span><span>Educational tool • Values are approximate</span><a href="#home">Back to top ↑</a></footer>
+  <footer><span>© <span id="year"></span> EarthMetrics</span><span>Educational tool • Values are approximate</span><nav style="display:flex;gap:16px"><a href="planets.html">Planets</a><a href="climate-data.html">Climate Data</a><a href="methodology.html">Methodology</a></nav><a href="#home">Back to top ↑</a></footer>
 
   <script src="app.js"></script>
   <script>
